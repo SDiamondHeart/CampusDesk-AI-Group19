@@ -1,0 +1,61 @@
+CampusDesk AI
+01 · Policy answers with sources
+
+Gen AI Group 19 · Generative AI with Hugging Face · Technical findings
+
+Problem and scope
+
+CampusDesk AI answers questions about the fictional Gen AI Group 19 Bursary. Students can type in English or Nigerian Pidgin, or use a short voice note with an editable transcript. The app returns checked policy guidance in the chosen language, gives next steps where the evidence supports them, and lets the student open the original passages. It does not decide individual applications.
+
+Design decision: replace the rule, not the notice
+
+The source collection contains seven PDFs and one fees CSV. The manifest records the passage ID, date, file location and any predecessor. Notice B moves the closing date from 14 June to 10 June 2026. Its amendment B-01 retires only the old deadline passage A-01. Notice A's attachment rule A-02 stays active. A student who asks about 12 June and the required documents therefore gets two sources: B-01 for the deadline, and A-02 for the student ID and semester fee receipt. Both passages were opened and checked in the public Gradio Space.
+
+How the two approaches work together
+
+Whisper tiny turns audio into editable text. The intent classifier predicts one of four topics and gives matching passages a small ranking boost. Multilingual E5 still searches all active passages, letting a single question return evidence for more than one topic. Qwen 2.5 0.5B proposes claims from the three highest-ranked passages. The app checks the proposed IDs against the retrieved passages and renders approved English or Pidgin wording. The trace shows the predicted intent, retrieved and cited IDs, and response time.
+
+This design keeps dates, amounts and negation tied to source text, but approved bilingual wording must be maintained when policy changes. An answer can also miss a fact if retrieval or claim selection misses it. If policy covers only part of a question, the app gives the supported part and identifies the gap.
+
+02 · Baseline and LoRA comparison
+
+Dataset and method
+
+The 120 labelled English and Nigerian Pidgin requests cover deadlines, eligibility, documents and fees. Close rewrites and translations share a family ID. The family-level split uses 80 training, 20 validation and 20 test rows. Both models used the same test set: four deadline, six eligibility, four documents and six fees examples.
+
+The baseline uses character 2–5 gram TF–IDF and logistic regression. The fine-tuned model is AfroXLMR-mini with rank-8 LoRA in the attention query and value projections, plus a four-label classification head. Validation selected the baseline settings and the LoRA checkpoint. Both artefacts were reloaded for the release comparison.
+
+What the comparison showed
+
+- Baseline: 0.452 macro-F1 on the 20 held-out questions.
+- LoRA: 0.215 macro-F1 on the same questions. It classified all six eligibility items as fees and did not predict deadline for any test item.
+- Deployment: The baseline supplies the intent signal. Validation also favoured it, but the team consulted the test comparison when deciding what to deploy. These results describe this small authored split, not a general advantage for either model.
+
+Three observed failures or fragile cases
+
+1. Intent classification · fees-04-en: The baseline labelled a replacement-ID price question as documents. All-passage retrieval limits the damage from a wrong label. Add separate price and attachment paraphrase families and measure them on a fresh split.
+
+2. Claim selection · P01-pcm (earlier app): B-01 was retrieved, but Qwen selected the submission route instead of the amended date. The release uses checked policy claims and answers the reused fixture correctly. Test unseen Pidgin deadline questions before treating that fix as general.
+
+3. Transcription · V02 (release): Whisper turned “I lost my student ID” into “I lost my student in” and garbled the price request. After a scripted correction the app returned NGN 1,500 [F-02] and the attachment rule [A-02]. Keep the transcript editable; do not count the corrected answer as a raw speech success.
+
+03 · End-to-end results and limits
+
+Group 19 release · 5 December 2026
+
+The release reran 12 previously used bilingual scenarios (24 typed prompts): five direct, three two-source, two partly answerable and two unanswerable. It used automated checks of allowed claims, citations, reply language and missing topics, not independent human ratings.
+
+- Evidence recall@3: 100% average required-passage coverage across 20 answerable or partly answerable prompts.
+- Supported answers: 20/20 on those same prompts.
+- Missing-information handling: 8/8 partial or unknown prompts. Partial answers had to include the supported facts as well as state the gap.
+- Correct in both languages: 12/12 pairs; both versions had to pass.
+- Raw voice preserving key facts: 1/4 synthetic clips (two English and two Pidgin).
+- CPU typed response time: 2.95 s median and 3.80 s at the 95th percentile in the release run, not on the hosted GPU.
+
+What to change first
+
+Test speech recognition first. Compare the current Whisper tiny model with a larger model on consented, unseen English and Pidgin recordings. Compare preservation of dates, amounts and negation as well as latency. The synthetic clips exercise the software path but cannot establish performance on natural accents. The earlier and current typed tests reuse scenarios and have different scoring procedures; the release results are regression evidence, not a fresh generalisation result. The small generator and controlled rendering keep responses compact and source-bound, at the cost of maintaining the bilingual statements and supporting a limited set of facts.
+
+Privacy and evidence
+
+Inputs on the public Space are sent to the hosting runtime. Gradio may temporarily retain files, which the app clears periodically; the application keeps no question log. Use only fictional details in the public demo. The GitHub repository contains the central Colab notebook, source manifest, gold prompts, original outputs and per-case scores. See evaluation/SCORING.md and evaluation/release-47490026475-1 for the rubric, saved classifier predictions, metrics and transcripts.

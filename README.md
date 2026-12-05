@@ -68,7 +68,7 @@ python app.py --classifier lora
 
 The baseline and encoder share 80 training, 20 validation and 20 held-out requests. Family IDs keep translations and close paraphrases together. The eight source files, passage permissions and replacement links are in `data/`. To rebuild the index, restart the app. It reads the actual PDFs and CSV and embeds the active passages. To recreate missing authored notices, run `python build_notices.py`. When changing policy text, update its approved bilingual rendering in `ui.py`.
 
-The earlier experiment is preserved in `evaluation/reference/`, including actual model drafts, scores and four synthetic voice traces. The prior institution name occurs in those historic records. The revised gold file uses the Group 19 name. Keep any fresh deployment run in its own directory. See `reports/Technical_Findings.pdf`, the case records and `evaluation/SCORING.md` for denominators, failures and evaluation provenance.
+The earlier experiment is preserved in `evaluation/reference/`, including actual model drafts, scores and four synthetic voice traces. The prior institution name occurs in those historic records. The revised gold file uses the Group 19 name. The [Group 19 release run](evaluation/release-47490026475-1/) records the classifier reload, typed outputs and four voice traces. See the [technical findings (PDF)](reports/Technical_Findings.pdf) or [plain-text version](reports/Technical_Findings.txt) and the [scoring notes](evaluation/SCORING.md) for denominators, limits and provenance.
 
 ## Privacy and reuse
 
