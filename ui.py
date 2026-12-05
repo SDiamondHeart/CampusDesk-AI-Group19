@@ -192,7 +192,7 @@ def build_interface(predict, retrieve, generate, transcribe, notice_dir, answere
                 return row["text"], None
             return f"{sid} | {row['published_on']} | {row['locator']}\n\n{row['text']}", str(notice)
 
-        to_text.click(asr, audio, [raw, question], api_name=False)
-        ask.click(answer_question, [question, language], [answer, trace, passage_state, source_choice, original, file], api_name=False)
+        to_text.click(asr, audio, [raw, question], api_name="transcribe_note")
+        ask.click(answer_question, [question, language], [answer, trace, passage_state, source_choice, original, file], api_name="ask_bursary")
         source_choice.change(open_source, [source_choice, passage_state], [original, file], api_name=False)
     return demo
