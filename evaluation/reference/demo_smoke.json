@@ -1,0 +1,39 @@
+{
+  "server_verified": true,
+  "device": "cpu",
+  "cases": [
+    {
+      "question": "I fit still apply on 12 June? Which paper I need carry?",
+      "language": "pcm",
+      "answer": "12 June don pass di deadline. [B-01]\n\nYou need student ID and semester fee receipt. [A-02]\nApplication go close on 10 June 2026, no be 14 June. [B-01]\n\n**Wetin you fit do**\n- Attach your student ID and semester fee receipt. [A-02]",
+      "classifier": "baseline",
+      "predicted_intent": "deadline",
+      "top_three": [
+        "A-02",
+        "B-01",
+        "F-01"
+      ],
+      "cited_ids": [
+        "A-02",
+        "B-01"
+      ],
+      "draft_passed_validation": true,
+      "seconds": 5.199
+    },
+    {
+      "question": "How do I request an appeal?",
+      "language": "en",
+      "answer": "The notices do not say whether late appeals are available or how to file one.",
+      "classifier": "baseline",
+      "predicted_intent": "documents",
+      "top_three": [
+        "A-02",
+        "G-01",
+        "E-01"
+      ],
+      "cited_ids": [],
+      "draft_passed_validation": true,
+      "seconds": 3.823
+    }
+  ]
+}

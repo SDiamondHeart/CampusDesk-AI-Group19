@@ -1,0 +1,30 @@
+{
+  "encoder_base": "Davlan/afro-xlmr-mini",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_targets": [
+    "query",
+    "value"
+  ],
+  "lora_dropout": 0.05,
+  "base_revision": "bc04038b969667884bd83cdd37bed9559c2c3d9c",
+  "seed": 42,
+  "learning_rate": 0.0002,
+  "max_epochs": 4,
+  "batch_size": 8,
+  "max_input_tokens": 96,
+  "weight_decay": 0.01,
+  "best_checkpoint": "checkpoint-30",
+  "encoder_validation_macro_f1": 0.2618464052287582,
+  "baseline_c": 2.0,
+  "baseline_validation_macro_f1": 1.0,
+  "libraries": {
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.6",
+    "datasets": "4.8.5",
+    "scikit-learn": "1.8.0",
+    "peft": "0.18.1"
+  },
+  "wall_seconds_train_and_compare": 15.4,
+  "measured_on": "cpu"
+}

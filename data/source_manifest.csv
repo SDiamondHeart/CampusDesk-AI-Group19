@@ -1,0 +1,11 @@
+document_id,file_name,title,published_on,version,passage_id,locator,topic,rule_id,replaces_passage_id,use_permission
+A,Notice_A.pdf,Application notice,2026-06-01,1.0,A-01,page 1 section A-01,deadline,closing_date,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+A,Notice_A.pdf,Application notice,2026-06-01,1.0,A-02,page 1 section A-02,documents,required_attachments,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+B,Notice_B.pdf,Deadline amendment,2026-06-08,1.1,B-01,page 1 section B-01,deadline,closing_date,A-01,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+C,Notice_C.pdf,Enrolment eligibility,2026-06-01,1.0,C-01,page 1 section C-01,eligibility,enrolment,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+D,Notice_D.pdf,Eligible study levels,2026-06-01,1.0,D-01,page 1 section D-01,eligibility,study_levels,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+E,Notice_E.pdf,Accepted fee receipts,2026-06-02,1.0,E-01,page 1 section E-01,documents,receipt_format,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+F,Notice_F.csv,Fee schedule,2026-06-02,1.0,F-01,data row 1,fees,application_fee,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+F,Notice_F.csv,Fee schedule,2026-06-02,1.0,F-02,data row 2,fees,replacement_id_fee,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+G,Notice_G.pdf,How to submit,2026-06-03,1.0,G-01,page 1 section G-01,documents,submission_channel,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.
+H,Notice_H.pdf,Recovering a lost fee receipt,2026-06-03,1.0,H-01,page 1 section H-01,documents,lost_receipt,,Original fictional notice. Gen AI Group 19 permits public distribution and reuse with attribution for this capstone.

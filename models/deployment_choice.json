@@ -1,0 +1,4 @@
+{
+  "classifier": "baseline",
+  "reason": "TF-IDF baseline had the higher held-out macro-F1 (LoRA 0.215; baseline 0.452); ties go to the smaller and faster baseline."
+}

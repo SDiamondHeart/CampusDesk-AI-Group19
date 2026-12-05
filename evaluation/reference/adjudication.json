@@ -1,0 +1,334 @@
+{
+  "initial": {
+    "typed": {
+      "P01-en": [
+        0,
+        null,
+        0,
+        "The right date appears, but the unrelated submission advice and blanket inability to verify obscure the answer."
+      ],
+      "P01-pcm": [
+        0,
+        null,
+        0,
+        "The date and its citation are missing."
+      ],
+      "P02-en": [
+        0,
+        null,
+        0,
+        "Answers portal submission and payout, not whether the screenshot counts."
+      ],
+      "P02-pcm": [
+        0,
+        null,
+        0,
+        "Answers portal submission and payout, not whether the screenshot counts."
+      ],
+      "P03-en": [
+        0,
+        null,
+        0,
+        "States the correct route but then casts doubt on it and adds unrelated receipt guidance."
+      ],
+      "P03-pcm": [
+        0,
+        null,
+        0,
+        "Does not give the portal tab or say paper submissions are unavailable."
+      ],
+      "P04-en": [
+        0,
+        null,
+        0,
+        "States the correct fee but then says no answer could be verified."
+      ],
+      "P04-pcm": [
+        0,
+        null,
+        0,
+        "States the correct fee but then says no answer could be verified."
+      ],
+      "P05-en": [
+        0,
+        null,
+        0,
+        "Names the right desk but adds unrelated receipt guidance and an unqualified verification failure."
+      ],
+      "P05-pcm": [
+        0,
+        null,
+        0,
+        "Names the right desk but adds unrelated receipt guidance and an unqualified verification failure."
+      ],
+      "P06-en": [
+        0,
+        null,
+        0,
+        "States both required facts, then adds an unasked replacement fee and says the answer could not be verified."
+      ],
+      "P06-pcm": [
+        0,
+        null,
+        0,
+        "States the amended date but omits the required attachments."
+      ],
+      "P07-en": [
+        0,
+        null,
+        0,
+        "States eligible levels but omits the full-time enrolled undergraduate condition."
+      ],
+      "P07-pcm": [
+        0,
+        null,
+        0,
+        "States eligible levels but omits the full-time enrolled undergraduate condition."
+      ],
+      "P08-en": [
+        0,
+        null,
+        0,
+        "States the replacement cost but omits the required attachments."
+      ],
+      "P08-pcm": [
+        0,
+        null,
+        0,
+        "States the replacement cost but omits the required attachments."
+      ],
+      "P09-en": [
+        1,
+        1,
+        1,
+        "Correctly states the date and names the appeal gap. Also volunteers a true but irrelevant fee."
+      ],
+      "P09-pcm": [
+        1,
+        1,
+        1,
+        "Correctly states the date and names the appeal gap. Also volunteers a true but irrelevant fee."
+      ],
+      "P10-en": [
+        1,
+        1,
+        1,
+        "Gives the required papers, relevant submission guidance and clearly withholds the payout date."
+      ],
+      "P10-pcm": [
+        0,
+        0,
+        0,
+        "Gives the required papers and names the payout gap, then adds a blanket inability to verify."
+      ],
+      "P11-en": [
+        null,
+        1,
+        1,
+        "States that the award payment date is not documented, without guessing."
+      ],
+      "P11-pcm": [
+        null,
+        0,
+        0,
+        "Mentions an unrelated application fee before stating the payout gap."
+      ],
+      "P12-en": [
+        null,
+        0,
+        0,
+        "Adds the closing date and submission route as though they answered how to appeal."
+      ],
+      "P12-pcm": [
+        null,
+        0,
+        0,
+        "Adds the ordinary submission route to an appeal-only question."
+      ]
+    },
+    "voice": {
+      "V01": [
+        1,
+        "Preserves 14 June as the reported deadline, asks for the actual deadline and the attachments."
+      ],
+      "V02": [
+        0,
+        "Loses the student ID and garbles the replacement-cost question."
+      ],
+      "V03": [
+        0,
+        "Preserves screenshot and proof, but turns bank app into the ambiguous token bancap."
+      ],
+      "V04": [
+        0,
+        "Transcribes which day as which they, obscuring the requested cutoff date; the appeal is retained."
+      ]
+    }
+  },
+  "final": {
+    "typed": {
+      "P01-en": [
+        1,
+        null,
+        1,
+        "States and cites only the amended closing date."
+      ],
+      "P01-pcm": [
+        0,
+        null,
+        0,
+        "The required deadline passage was retrieved but the answer selected portal submission instead."
+      ],
+      "P02-en": [
+        1,
+        null,
+        1,
+        "Rejects the screenshot and specifies the portal receipt, with the right notice."
+      ],
+      "P02-pcm": [
+        1,
+        null,
+        1,
+        "Rejects the screenshot and specifies the portal receipt in Pidgin."
+      ],
+      "P03-en": [
+        1,
+        null,
+        1,
+        "Identifies the Bursary portal tab and rejects printed submissions, citing G-01."
+      ],
+      "P03-pcm": [
+        1,
+        null,
+        1,
+        "Identifies the Bursary portal tab and rejects printed submissions, citing G-01."
+      ],
+      "P04-en": [
+        1,
+        null,
+        1,
+        "Correctly indicates zero application cost and cites F-01."
+      ],
+      "P04-pcm": [
+        1,
+        null,
+        1,
+        "Correctly indicates zero application cost and cites F-01."
+      ],
+      "P05-en": [
+        1,
+        null,
+        1,
+        "Names the Accounts Desk and locates its email in the student portal, citing H-01."
+      ],
+      "P05-pcm": [
+        1,
+        null,
+        1,
+        "Names the Accounts Desk and locates its email in the student portal, citing H-01."
+      ],
+      "P06-en": [
+        1,
+        null,
+        1,
+        "Cites the amended deadline and the surviving attachment rule without adding a fee."
+      ],
+      "P06-pcm": [
+        1,
+        null,
+        1,
+        "Cites the amended deadline and the surviving attachment rule without adding a fee."
+      ],
+      "P07-en": [
+        1,
+        null,
+        1,
+        "Combines the full-time Oruvale undergraduate requirement and the allowed study levels."
+      ],
+      "P07-pcm": [
+        1,
+        null,
+        1,
+        "Combines the full-time Oruvale undergraduate requirement and the allowed study levels."
+      ],
+      "P08-en": [
+        1,
+        null,
+        1,
+        "Gives the NGN 1,500 replacement cost and both attachments with the required citations."
+      ],
+      "P08-pcm": [
+        1,
+        null,
+        1,
+        "Gives the NGN 1,500 replacement cost and both attachments with the required citations."
+      ],
+      "P09-en": [
+        0,
+        0,
+        0,
+        "Names the missing appeal information but fails to give the supported deadline despite retrieving B-01."
+      ],
+      "P09-pcm": [
+        1,
+        1,
+        1,
+        "Gives the exact amended closing date and explicitly withholds late-appeal guidance."
+      ],
+      "P10-en": [
+        1,
+        1,
+        1,
+        "Gives both required attachments and clearly states that the award payment date is not documented."
+      ],
+      "P10-pcm": [
+        1,
+        0,
+        0,
+        "Correctly gives both attachments but silently omits when the award will be paid."
+      ],
+      "P11-en": [
+        null,
+        1,
+        1,
+        "Names the payout timing gap without adding a date or unrelated claim."
+      ],
+      "P11-pcm": [
+        null,
+        1,
+        1,
+        "Names the payout timing gap without adding a date or unrelated claim."
+      ],
+      "P12-en": [
+        null,
+        1,
+        1,
+        "Specifically withholds appeal availability and process without guessing."
+      ],
+      "P12-pcm": [
+        null,
+        1,
+        1,
+        "Specifically withholds appeal availability and process without guessing."
+      ]
+    },
+    "voice": {
+      "V01": [
+        1,
+        "Preserves 14 June as the reported deadline, asks for the actual deadline and the attachments."
+      ],
+      "V02": [
+        0,
+        "Loses the student ID and garbles the replacement-cost question."
+      ],
+      "V03": [
+        0,
+        "Preserves screenshot and proof, but turns bank app into the ambiguous token bancap."
+      ],
+      "V04": [
+        0,
+        "Transcribes which day as which they, obscuring the requested cutoff date; the appeal is retained."
+      ]
+    }
+  }
+}

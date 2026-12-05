@@ -1,2 +1,82 @@
-# CampusDesk-AI-Group19
-Gen AI Group 19 capstone · bilingual bursary helpdesk with grounded answers, a LoRA experiment and editable voice input.
+---
+title: CampusDesk AI
+emoji: 🎓
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: 5.50.0
+app_file: app.py
+pinned: false
+short_description: Bursary helpdesk in English and Nigerian Pidgin
+---
+
+# CampusDesk AI
+**Gen AI Group 19 · Generative AI with Hugging Face · Capstone project**
+
+A student heard that applications close on 14 June. Another notice moved the deadline to 10 June. Which date should they trust, and do they still need a fee receipt? CampusDesk AI answers questions like this for **Gen AI Group 19 Bursary**, a fictional institution. Students choose English or Nigerian Pidgin, type or dictate a question, and open the exact PDF section or CSV row supporting each answer.
+
+[Open the central notebook in Colab](https://colab.research.google.com/github/SDiamondHeart/CampusDesk-AI-Group19/blob/main/CampusDesk_Group19.ipynb) · [Try the public Space](https://huggingface.co/spaces/SDH16/CampusDesk-AI-Group19) · [Browse the GitHub repository](https://github.com/SDiamondHeart/CampusDesk-AI-Group19)
+
+## Start here
+
+In Colab, connect a runtime and run the notebook from the top. A T4 is helpful. The default path loads the shipped classifiers, checks their predictions, calls the retrieval and generation models, transcribes a sample, and opens Gradio. The optional experiment retrains the LoRA adapter in a fresh run directory. In the Space, choose your reply language and ask **“I fit still apply on 12 June? Which paper I need carry?”** Open B-01 for the changed date and A-02 for the attachments. Ask about a late appeal to see how the system handles missing policy.
+
+For a local Python 3.12 environment, run these commands from the project root.
+
+```sh
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open the local address printed by Gradio. First launch needs internet access to download the pinned public model bases. In Colab the temporary Gradio URL is shareable while the runtime is active. The permanent public demo is the Space linked above. To use speech, record or upload up to 30 seconds, press **Transcribe**, correct the text, choose the reply language, and press **Ask CampusDesk**. Typing directly uses the same answer path.
+
+## How the answer is built
+
+```mermaid
+flowchart TD
+  V[Voice note] --> W[Whisper] --> Q[Editable question]
+  T[Typed question] --> Q
+  Q --> C[Intent classifier]
+  Q --> R[E5 retrieval]
+  C --> R
+  P[Active PDF and CSV passages] --> R
+  R --> G[Qwen reads top three passages]
+  G --> A[Checked claims and next steps]
+  L[Reply language] --> A
+  A --> S[Open cited notice and section]
+```
+
+The deployed classifier uses character TF–IDF and logistic regression. It gives a small ranking boost to one of four topics. E5 still searches every active passage, so a fees prediction can return a required document. A dated replacement retires only the earlier closing-date passage. Qwen generates a structured claim selection from the three retrieved passages. A renderer checks IDs and the wording of the original passage before producing the English or Pidgin answer, checklist and source list. The model can still miss a relevant claim. The trace shows the predicted intent, retrieved IDs, cited IDs and latency.
+
+| Component | Model or method | Where to inspect it |
+|---|---|---|
+| Intent baseline | Character 2–5 gram TF–IDF, logistic regression | `models/baseline.joblib` |
+| Fine-tuned intent classifier | `Davlan/afro-xlmr-mini` with rank-8 LoRA and a four-label head | `models/intent_encoder/`, `compare_saved.py` |
+| Passage retrieval | `intfloat/multilingual-e5-small` | `runtime.py`, `corpus.py` |
+| Grounded generation | `Qwen/Qwen2.5-0.5B-Instruct` | `runtime.py`, `ui.py` |
+| Transcription | `openai/whisper-tiny` | `runtime.py` |
+
+## Reproduce the evidence
+
+```sh
+python verify.py
+python compare_saved.py --out classifier_reload.json
+python assess.py --out runs/assessment-01
+python train_evaluate.py --out runs/training-01
+python app.py --classifier lora
+```
+
+The baseline and encoder share 80 training, 20 validation and 20 held-out requests. Family IDs keep translations and close paraphrases together. The eight source files, passage permissions and replacement links are in `data/`. To rebuild the index, restart the app. It reads the actual PDFs and CSV and embeds the active passages. To recreate missing authored notices, run `python build_notices.py`. When changing policy text, update its approved bilingual rendering in `ui.py`.
+
+The earlier experiment is preserved in `evaluation/reference/`, including actual model drafts, scores and four synthetic voice traces. The prior institution name occurs in those historic records. The revised gold file uses the Group 19 name. Keep any fresh deployment run in its own directory. See `reports/Technical_Findings.pdf`, the case records and `evaluation/SCORING.md` for denominators, failures and evaluation provenance.
+
+## Privacy and reuse
+
+The notice collection and labelled examples are fictional. Group 19 permits public sharing and reuse of these authored materials with attribution. Model weights retain their upstream licences. The app processes voice and text in its Python runtime. The public Space sends inputs to the hosting server. Gradio periodically clears temporary files and the app keeps no question log. The evaluation scripts save only the supplied fictional test fixtures and their outputs. The four recordings use synthetic speech and provide no measure of real Nigerian accents.
+
+## Class and model references
+
+- Ibrahim, Bashirudeen Opeyemi. *RAG with LangChain and Chroma*, Week 7, Day 2. The project follows the course sequence of retrieval, evidence, generation and inspection. Its nine active passages fit in an exact in-memory index.
+- Oladipupo, Flora. *Translation and Multilingual Generative AI*, Week 9. The paired tests preserve dates, quantities and negation across languages.
+- *Generative AI with Hugging Face*, Week 6 notebook and Week 10, Day 1, *Risks and Responsible Use*. The capstone brief sets the split, evidence and evaluation requirements.
+- [AfroXLMR-mini](https://huggingface.co/Davlan/afro-xlmr-mini) · [PEFT LoRA](https://huggingface.co/docs/peft/en/package_reference/lora) · [Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small) · [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [Whisper tiny](https://huggingface.co/openai/whisper-tiny) · [Gradio Spaces](https://huggingface.co/docs/hub/spaces-sdks-gradio)

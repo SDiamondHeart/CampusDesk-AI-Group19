@@ -1,0 +1,9 @@
+# Evaluation record
+
+The classifier test contains 20 single-intent requests. Compute unweighted macro-F1 across the four labels; rows of the encoder matrix are true labels. Preserve all saved predictions. The baseline and LoRA checkpoint were selected on validation. The earlier decision to deploy the baseline also consulted the test comparison, so the test is descriptive. The validation scores favour the same choice.
+
+The typed evaluation has five direct, three two-source, two partial and two unknown bilingual pairs. Recall@3 averages fractional coverage per prompt over the 20 answerable or partly answerable prompts. Supported answers use the same denominator. Unknown handling uses the eight partial or unknown prompts; partials must also answer the supported portion. Both language versions must be correct to credit a pair out of 12.
+
+Reference judgements in reference/adjudication.json are assessment-time case reviews, without independent human ratings. Recompute them with python score_results.py evaluation/reference/retest. Current runs use a closed-answer renderer. The scorer checks evidence IDs, exact file-backed claim text, chosen language and the required gap against the frozen expectations. For new ASR transcripts with changed wording, inspect the intended question and key details, then enter 0 or 1. A simple spelling difference can pass; a changed date, amount, negation or intent fails. No zero or success is silently assigned to an unreviewed clip.
+
+Four WAVs are synthetic speech, two per language. For repeatability the correction step uses the intended wording. These tests measure the software path; they do not validate natural accents. Initial and revised reference runs used the same 12 scenarios. The current institution-name revision also reuses those scenarios, so report all subsequent runs as retests.

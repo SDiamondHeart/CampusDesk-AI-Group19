@@ -1,0 +1,4 @@
+case_id,first_failing_stage,observed_output_or_trace,expected,proposed_change
+fees-04-en,Intent classification,"The deployed baseline predicted documents for the cost of a replacement student ID.",fees,"Contrast price-versus-attachment requests with new labelled families and test on a fresh split."
+P01-pcm,Claim selection,"B-01 was among the retrieved passages, but Qwen selected the submission route instead of the amended date.",Answer the closing date and cite B-01,"Validate selection with unseen Pidgin date paraphrases and compare a stronger generator before replacing the smaller model."
+V02,Speech transcription,"Whisper produced I lost my student in and garbled the replacement cost request.",Preserve lost student ID and ask what replacement costs,"Compare a larger speech model on consented bilingual recordings; keep the editable transcript."

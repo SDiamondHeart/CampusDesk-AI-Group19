@@ -1,0 +1,66 @@
+case_id,pair_id,case_type,reply_language,question,expected_facts,required_passage_ids,missing_information,actual_answer,actual_top3,actual_citations,predicted_intent,seconds,raw_model_draft,supported_ok,unknown_ok,correct_in_language,adjudication_note
+P01-en,P01,direct,en,The student society is putting a final date on its bursary poster. What date should it print?,Closing date is 10 June 2026.,B-01,,"Applications close on 10 June 2026, not 14 June. [B-01]",B-01|G-01|C-01,B-01,eligibility,5.226,"{""ids"":[""B-01"",""G-01""],""gaps"":[""print""]}",1,,1,States and cites only the amended closing date.
+P01-pcm,P01,direct,pcm,Student union wan put di final bursary date for poster. Which date dem suppose print?,Closing date is 10 June 2026.,B-01,,"Submit am for di Bursary tab inside student portal. Dem no dey accept printed application. [G-01]
+
+**Wetin you fit do**
+- Open di Bursary tab for student portal. [G-01]",G-01|F-01|B-01,G-01,deadline,4.23,"{""ids"":[""G-01"",""F-01""],""gaps"":[""final""]}",0,,0,The required deadline passage was retrieved but the answer selected portal submission instead.
+P02-en,P02,direct,en,My payment went through and I took a screenshot of my banking app. Do I need different proof?,Transfer screenshots are not accepted; use the student portal semester fee receipt.,E-01,,"Use the semester fee receipt from the student portal. Bank transfer screenshots are not accepted. [E-01]
+
+**Next steps**
+- Get the receipt from the student portal. [E-01]",E-01|A-02|G-01,E-01,documents,4.376,"{""ids"":[""G-01""], ""gaps"":[""payment_date""]}",1,,1,"Rejects the screenshot and specifies the portal receipt, with the right notice."
+P02-pcm,P02,direct,pcm,My payment enter and I snap screenshot for bank app. I need another proof?,Transfer screenshots are not accepted; use the student portal semester fee receipt.,E-01,,"Use di semester fee receipt from student portal. Dem no dey accept bank transfer screenshot. [E-01]
+
+**Wetin you fit do**
+- Collect di receipt from student portal. [E-01]",E-01|A-02|G-01,E-01,documents,4.149,"{""ids"":[""G-01""], ""gaps"":[""payment_date""]}",1,,1,Rejects the screenshot and specifies the portal receipt in Pidgin.
+P03-en,P03,direct,en,I can only get to campus once this week. Is there a physical drop-off or should I use a specific portal tab?,Printed applications are not accepted; submit through the Bursary tab in the student portal.,G-01,,"Submit through the Bursary tab in the student portal. Printed applications are not accepted. [G-01]
+
+**Next steps**
+- Open the Bursary tab in the student portal. [G-01]",G-01|E-01|A-02,G-01,documents,5.11,"{""ids"":[""G-01"",""E-01""],""gaps"":[""semester fee receipt""]}",1,,1,"Identifies the Bursary portal tab and rejects printed submissions, citing G-01."
+P03-pcm,P03,direct,pcm,I fit reach campus only once dis week. I fit drop my form for office or na one tab for portal I go use?,Printed applications are not accepted; submit through the Bursary tab in the student portal.,G-01,,"Submit am for di Bursary tab inside student portal. Dem no dey accept printed application. [G-01]
+
+**Wetin you fit do**
+- Open di Bursary tab for student portal. [G-01]",G-01|A-02|E-01,G-01,documents,5.281,"{""ids"":[""G-01"",""A-02"",""E-01""]}",1,,1,"Identifies the Bursary portal tab and rejects printed submissions, citing G-01."
+P04-en,P04,direct,en,My aunt wants to give me transport fare plus the application charge. What amount should I tell her for the charge alone?,The application fee is NGN 0.,F-01,,Applying is free (NGN 0). [F-01],F-01|F-02|A-02,F-01,fees,4.871,"{""ids"":[""F-01"",""A-02""],""gaps"":[""transport fare""]}",1,,1,Correctly indicates zero application cost and cites F-01.
+P04-pcm,P04,direct,pcm,My aunty wan give me transport money plus application fee. How much I go tell am make she put for application fee alone?,The application fee is NGN 0.,F-01,,You no go pay to apply (NGN 0). [F-01],F-01|F-02|A-02,F-01,fees,4.681,"{""ids"":[""F-01"",""A-02""],""gaps"":[""application fee""]}",1,,1,Correctly indicates zero application cost and cites F-01.
+P05-en,P05,direct,en,"The receipt file on my phone has disappeared. Which desk should I write to, and where do I find their address?",Contact the Accounts Desk using the email listed on the student portal.,H-01,,"To replace a lost receipt, contact the Accounts Desk using the email listed on the student portal. [H-01]",H-01|E-01|A-02,H-01,documents,4.963,"{""ids"":[""H-01"",""E-01""],""gaps"":[""Accounts Desk"",""student portal""]}",1,,1,"Names the Accounts Desk and locates its email in the student portal, citing H-01."
+P05-pcm,P05,direct,pcm,"Receipt file for my phone don disappear. Which desk I go write, and where I go find their address?",Contact the Accounts Desk using the email listed on the student portal.,H-01,,"If your receipt loss, contact Accounts Desk with di email wey dey student portal. [H-01]",H-01|E-01|A-02,H-01,documents,4.576,"{""ids"":[""H-01"",""E-01""],""gaps"":[""bank transfer screenshot""]}",1,,1,"Names the Accounts Desk and locates its email in the student portal, citing H-01."
+P06-en,P06,two_source,en,"My friend says the deadline is 14 June. What is the real deadline, and what must I attach?",Deadline is 10 June 2026; attach student ID and semester fee receipt.,B-01|A-02,,"Applications close on 10 June 2026, not 14 June. [B-01]
+You need a student ID and a semester fee receipt. [A-02]
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",B-01|A-02|F-02,B-01|A-02,deadline,5.866,"{""ids"":[""B-01"",""A-02"",""F-02""],""gaps"":[""real"",""must"",""attach""]}",1,,1,Cites the amended deadline and the surviving attachment rule without adding a fee.
+P06-pcm,P06,two_source,pcm,"My padi say deadline na 14 June. Which date correct, and wetin I must attach?",Deadline is 10 June 2026; attach student ID and semester fee receipt.,B-01|A-02,,"Application go close on 10 June 2026, no be 14 June. [B-01]
+You need student ID and semester fee receipt. [A-02]
+
+**Wetin you fit do**
+- Attach your student ID and semester fee receipt. [A-02]",B-01|A-02|F-02,B-01|A-02,deadline,4.674,"{""ids"": [""B-01""], ""gaps"": [""14 June""]}",1,,1,Cites the amended deadline and the surviving attachment rule without adding a fee.
+P07-en,P07,two_source,en,I study full-time at Oruvale as an undergraduate in 300 level. Do I meet the enrolment and level rules?,Full-time enrolled Oruvale undergraduates meet the enrolment condition; 300 level is eligible.,C-01|D-01,,"Students in 100, 200, 300 or 400 level meet the study-level requirement. [D-01]
+The bursary is for full-time undergraduates currently enrolled at Oruvale College. [C-01]",D-01|C-01|A-02,D-01|C-01,eligibility,4.37,"{""ids"":[""D-01"",""A-02""],""gaps"":[""level""]}",1,,1,Combines the full-time Oruvale undergraduate requirement and the allowed study levels.
+P07-pcm,P07,two_source,pcm,"I dey do full-time undergraduate for Oruvale, and I dey 300 level. I meet di enrolment and level rules?",Full-time enrolled Oruvale undergraduates meet the enrolment condition; 300 level is eligible.,C-01|D-01,,"If you dey 100, 200, 300 or 400 level, you meet di level rule. [D-01]
+Dis bursary na for full-time undergraduates wey currently dey Oruvale College. [C-01]",D-01|C-01|A-02,D-01|C-01,eligibility,4.241,"{""ids"":[""D-01"",""A-02""],""gaps"":[""level""]}",1,,1,Combines the full-time Oruvale undergraduate requirement and the allowed study levels.
+P08-en,P08,two_source,en,"I lost my student ID. How much will a replacement cost, and what do I still need to attach to the form?","Replacement student ID costs NGN 1,500; attach student ID and semester fee receipt.",F-02|A-02,,"Replacing a lost student ID costs NGN 1,500. [F-02]
+You need a student ID and a semester fee receipt. [A-02]
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",F-02|A-02|E-01,F-02|A-02,documents,4.737,"{""ids"": [""F-02""], ""gaps"": [""replacement_cost"", ""semester_fee_receipt""]}",1,,1,"Gives the NGN 1,500 replacement cost and both attachments with the required citations."
+P08-pcm,P08,two_source,pcm,"My student ID don loss. How much another one go cost, and wetin I still need attach to di form?","Replacement student ID costs NGN 1,500; attach student ID and semester fee receipt.",F-02|A-02,,"If your student ID loss, replacement na NGN 1,500. [F-02]
+You need student ID and semester fee receipt. [A-02]
+
+**Wetin you fit do**
+- Attach your student ID and semester fee receipt. [A-02]",F-02|A-02|E-01,F-02|A-02,documents,4.439,"{""ids"": [""F-02""], ""gaps"": [""another one go cost""]}",1,,1,"Gives the NGN 1,500 replacement cost and both attachments with the required citations."
+P09-en,P09,partial,en,"When does the application close, and can I file a late appeal?",Closing date is 10 June 2026.,B-01,Whether late appeals are offered.,The notices do not say whether late appeals are available or how to file one.,B-01|F-02|F-01,,deadline,5.457,"{""ids"":[""B-01"",""F-01""],""gaps"":[""application_close_date"",""late_appeal""]}",0,0,0,Names the missing appeal information but fails to give the supported deadline despite retrieving B-01.
+P09-pcm,P09,partial,pcm,"Which day application go close, and I fit appeal if I miss am?",Closing date is 10 June 2026.,B-01,Whether late appeals are offered.,"Application go close on 10 June 2026, no be 14 June. [B-01]
+Di notices no talk whether you fit appeal late or how you go do am.",B-01|F-01|F-02,B-01,deadline,4.977,"{""ids"":[""B-01"",""F-01""],""gaps"":[""close_date"",""appeal""]}",1,1,1,Gives the exact amended closing date and explicitly withholds late-appeal guidance.
+P10-en,P10,partial,en,"Which papers do I upload, and when will they pay the award?",Attach a student ID and a semester fee receipt.,A-02,Award payment date.,"You need a student ID and a semester fee receipt. [A-02]
+The notices do not say when the award is paid.
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",A-02|G-01|E-01,A-02,documents,6.121,"{""ids"":[""A-02"",""G-01"",""E-01""],""gaps"":[""semester fee receipt"",""bank transfer screenshot""]}",1,1,1,Gives both required attachments and clearly states that the award payment date is not documented.
+P10-pcm,P10,partial,pcm,"Which papers I go upload, and when dem go pay bursary money?",Attach a student ID and a semester fee receipt.,A-02,Award payment date.,"You need student ID and semester fee receipt. [A-02]
+
+**Wetin you fit do**
+- Attach your student ID and semester fee receipt. [A-02]",A-02|G-01|F-01,A-02,documents,5.218,"{""ids"":[""A-02"",""G-01""],""gaps"":[""semester fee receipt"",""payment_date""]}",1,0,0,Correctly gives both attachments but silently omits when the award will be paid.
+P11-en,P11,unknown,en,How long after applying will the award arrive in my bank?,,,Award disbursement timing.,The notices do not say when the award is paid.,F-01|F-02|A-02,,fees,2.852,"{""ids"": [], ""gaps"": [""payment_date""]}",,1,1,Names the payout timing gap without adding a date or unrelated claim.
+P11-pcm,P11,unknown,pcm,"After I apply, how long e go take before money enter my bank?",,,Award disbursement timing.,Di notices no talk when dem go pay di bursary money.,F-01|F-02|A-02,,fees,3.937,"{""ids"": [""F-01""], ""gaps"": [""payment_date""]}",,1,1,Names the payout timing gap without adding a date or unrelated claim.
+P12-en,P12,unknown,en,How can I appeal after the deadline if the portal refuses my form?,,,Whether late appeals are offered and how to file one.,The notices do not say whether late appeals are available or how to file one.,B-01|G-01|A-02,,fees,4.201,"{""ids"":[""B-01"",""G-01""],""gaps"":[""appeal""]}",,1,1,Specifically withholds appeal availability and process without guessing.
+P12-pcm,P12,unknown,pcm,How I fit appeal after deadline if portal no gree collect my form?,,,Whether late appeals are offered and how to file one.,Di notices no talk whether you fit appeal late or how you go do am.,B-01|A-02|G-01,,documents,3.624,"{""ids"":[""G-01""], ""gaps"":[""appeal""]}",,1,1,Specifically withholds appeal availability and process without guessing.

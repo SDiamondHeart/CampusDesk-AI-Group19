@@ -1,0 +1,11 @@
+{
+  "evidence_recall_at_3": 1.0,
+  "supported_answers": "18/20",
+  "unknown_handling": "6/8",
+  "correct_bilingual_pairs": "9/12",
+  "voice_key_details_preserved": "1/4",
+  "typed_latency_median_s": 4.678,
+  "typed_latency_p95_s": 5.805,
+  "voice_fixture": "Synthetic speech; not a human-accent validation.",
+  "scoring": "Evidence recall and latency computed; answer quality and transcript preservation reviewed case by case against the rubric; not independently human-rated."
+}

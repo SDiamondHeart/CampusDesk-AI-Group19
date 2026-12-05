@@ -1,0 +1,11 @@
+{
+  "baseline": 0.45245726495726496,
+  "encoder": 0.2149122807017544,
+  "test_count_per_topic": {
+    "eligibility": 6,
+    "fees": 6,
+    "deadline": 4,
+    "documents": 4
+  },
+  "base_revision": "bc04038b969667884bd83cdd37bed9559c2c3d9c"
+}

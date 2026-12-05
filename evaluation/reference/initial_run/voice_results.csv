@@ -1,0 +1,18 @@
+voice_id,language,typed_case_id,intended_wording,key_details,audio_filename,raw_transcript,corrected_transcript,final_answer,raw_preserves_key_details,clip_provenance,adjudication_note
+V01,en,P06-en,"My friend says the deadline is 14 June. What is the real deadline, and what must I attach?",14 June as the rumour; real deadline; what to attach,V01_synthetic.wav,"My friend says the deadline is the 14th of June, what is the real deadline and what must I attach?","My friend says the deadline is 14 June. What is the real deadline, and what must I attach?","Applications close on 10 June 2026, not 14 June. [B-01]
+You need a student ID and a semester fee receipt. [A-02]
+Replacing a lost student ID costs NGN 1,500. [F-02]
+I couldn’t verify an answer from the notices. Try rephrasing or check the passages below.
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",1,Synthetic speech (Flite); not evidence of human accent performance,"Preserves 14 June as the reported deadline, asks for the actual deadline and the attachments."
+V02,en,P08-en,"I lost my student ID. How much will a replacement cost, and what do I still need to attach to the form?",lost student ID; replacement amount; required attachments,V02_synthetic.wav,I lost my student in how much will it lose and lost and want to still need to attach to the form.,"I lost my student ID. How much will a replacement cost, and what do I still need to attach to the form?","Replacing a lost student ID costs NGN 1,500. [F-02]
+I couldn’t verify an answer from the notices. Try rephrasing or check the passages below.",0,Synthetic speech (Flite); not evidence of human accent performance,Loses the student ID and garbles the replacement-cost question.
+V03,pcm,P02-pcm,My payment enter and I snap screenshot for bank app. I need another proof?,screenshot of banking app; need different proof,V03_synthetic.wav,"My payment enter and I snap screenshot for bancap, I need another proof.",My payment enter and I snap screenshot for bank app. I need another proof?,"Submit am for di Bursary tab inside student portal. Dem no dey accept printed application. [G-01]
+Di notices no talk when dem go pay di bursary money.
+
+**Wetin you fit do**
+- Open di Bursary tab for student portal. [G-01]",0,Synthetic speech (Flite); not evidence of human accent performance,"Preserves screenshot and proof, but turns bank app into the ambiguous token bancap."
+V04,pcm,P09-pcm,"Which day application go close, and I fit appeal if I miss am?",closing date; whether appeal is available after missing it,V04_synthetic.wav,which they application go close and I fit appeal if I miss M.,"Which day application go close, and I fit appeal if I miss am?","Application go close on 10 June 2026, no be 14 June. [B-01]
+You no go pay to apply (NGN 0). [F-01]
+Di notices no talk whether you fit appeal late or how you go do am.",0,Synthetic speech (Flite); not evidence of human accent performance,"Transcribes which day as which they, obscuring the requested cutoff date; the appeal is retained."

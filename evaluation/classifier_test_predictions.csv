@@ -1,0 +1,21 @@
+question_id,question,language,topic,family_id,split,baseline_prediction,encoder_prediction
+deadline-01-en,When does the bursary application close?,en,deadline,deadline-F01,test,deadline,eligibility
+deadline-01-pcm,Wetin be the last day to apply for bursary?,pcm,deadline,deadline-F01,test,fees,fees
+deadline-02-en,Do applications close at midnight or at the end of office hours?,en,deadline,deadline-F02,test,deadline,fees
+deadline-02-pcm,Dem close application by midnight or when office close?,pcm,deadline,deadline-F02,test,deadline,documents
+eligibility-01-en,Is there a minimum grade to qualify for the bursary?,en,eligibility,eligibility-F01,test,eligibility,fees
+eligibility-01-pcm,Minimum grade dey wey person need before e fit qualify?,pcm,eligibility,eligibility-F01,test,eligibility,fees
+eligibility-07-en,Can I receive this bursary if I already have another scholarship?,en,eligibility,eligibility-F07,test,fees,fees
+eligibility-07-pcm,"If I don get another scholarship, dem fit still give me dis bursary?",pcm,eligibility,eligibility-F07,test,fees,fees
+eligibility-10-en,Must applicants meet a household-income requirement?,en,eligibility,eligibility-F10,test,documents,fees
+eligibility-10-pcm,Dem check how much money family dey make before person fit apply?,pcm,eligibility,eligibility-F10,test,fees,fees
+documents-12-en,Should I redact my bank details before uploading a document?,en,documents,documents-F12,test,documents,documents
+documents-12-pcm,I suppose cover my bank details before I upload paper?,pcm,documents,documents-F12,test,documents,eligibility
+documents-15-en,Is there a maximum size for each attachment?,en,documents,documents-F15,test,documents,eligibility
+documents-15-pcm,Limit dey for how big each attachment fit be?,pcm,documents,documents-F15,test,documents,eligibility
+fees-04-en,How much is a replacement student ID?,en,fees,fees-F04,test,documents,eligibility
+fees-04-pcm,How much be new student ID if I wan replace am?,pcm,fees,fees-F04,test,documents,fees
+fees-07-en,What amount should I budget for replacing my card?,en,fees,fees-F04,test,documents,fees
+fees-07-pcm,How much I suppose set aside to replace my card?,pcm,fees,fees-F04,test,documents,fees
+fees-08-en,Will the college waive a charge if I cannot afford it?,en,fees,fees-F08,test,deadline,fees
+fees-08-pcm,College fit remove fee for person wey no get money to pay?,pcm,fees,fees-F08,test,eligibility,fees
