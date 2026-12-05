@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - ".github/workflows/evaluate.yml"
+      - "runtime.py"
+      - "assess.py"
 permissions:
   contents: write
 jobs:

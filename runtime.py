@@ -34,7 +34,7 @@ ALIASES = {
 }
 GAP_CUES = {
     "appeal": r"\bappeal(?:s|ing)?\b",
-    "payment_date": r"\bwhen (?:will they|dem) pay\b|\b(?:award|money).{0,26}(?:arrive|enter|be paid)|\bhow long.{0,32}(?:award|money)|\bdisburse",
+    "payment_date": r"\b(?:when|wen) (?:will they|(?:dem|dey|they) (?:go |dey )?)pay\b|\b(?:when|wen) (?:will they|dem) pay\b|\b(?:award|money).{0,26}(?:arrive|enter|be paid)|\bhow long.{0,32}(?:award|money)|\bdisburse",
 }
 ROUTING = {
     "B-01": "deadline", "A-02": "documents", "C-01": "eligibility", "D-01": "eligibility",
