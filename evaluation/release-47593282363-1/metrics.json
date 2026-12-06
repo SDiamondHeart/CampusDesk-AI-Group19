@@ -1,0 +1,13 @@
+{
+  "evidence_recall_at_3": 1.0,
+  "supported_answers": "20/20",
+  "unknown_handling": "8/8",
+  "correct_bilingual_pairs": "12/12",
+  "voice_key_details_preserved": "1/4",
+  "typed_latency_median_s": 2.676,
+  "typed_latency_p95_s": 3.346,
+  "system": "baseline",
+  "device": "cpu",
+  "evaluation": "Group 19 corpus; previously used scenarios",
+  "scoring": "Closed-set claim, citation, language and missing-topic checks; no independent human review."
+}
