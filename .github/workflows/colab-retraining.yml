@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'CampusDesk_Group19.ipynb'
-      - 'colab_runtime.py'
       - 'train_evaluate.py'
       - 'requirements.txt'
       - '.github/workflows/colab-retraining.yml'
@@ -22,6 +21,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install --upgrade pip ipython jupyter_client
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Execute setup, inference and fresh training cells
         env:
           OMP_NUM_THREADS: '2'
@@ -36,9 +36,6 @@ jobs:
           notebook = json.loads(Path("CampusDesk_Group19.ipynb").read_text())
           for index in (2, 3, 5, 7, 9, 11, 12):
               source = "".join(notebook["cells"][index]["source"])
-              if index == 12:
-                  assert "RETRAIN = False" in source
-                  source = source.replace("RETRAIN = False", "RETRAIN = True")
               shell.run_cell(source).raise_error()
 
           run, = Path("runs").glob("training-*")
