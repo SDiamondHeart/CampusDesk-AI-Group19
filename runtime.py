@@ -34,7 +34,7 @@ ALIASES = {
 }
 GAP_CUES = {
     "appeal": r"\bappeal(?:s|ing)?\b",
-    "payment_date": r"\b(?:when|wen) (?:will they|(?:dem|dey|they) (?:go |dey )?)pay\b|\b(?:when|wen) (?:will they|dem) pay\b|\b(?:award|money).{0,26}(?:arrive|enter|be paid)|\bhow long.{0,32}(?:award|money)|\bdisburse",
+    "payment_date": r"\b(?:when|wen) (?:will they |dem (?:go |dey )?|they (?:go )?)pay\b|\b(?:award|money).{0,26}(?:arrive|enter|be paid)|\bhow long.{0,32}(?:award|money)|\bdisburse",
 }
 ROUTING = {
     "B-01": "deadline", "A-02": "documents", "C-01": "eligibility", "D-01": "eligibility",
@@ -104,9 +104,15 @@ class CampusDesk:
     def retrieve(self, question, intent):
         vector=self.encode(["query: "+question])[0]
         similarities=self.index @ vector
+        # A named June date paired with an application action expresses a deadline enquiry,
+        # including when paperwork and appeals give the same question a different primary intent.
+        dated_enquiry = bool(re.search(r"\b(?:[1-9]|[12]\d|30)(?:st|nd|rd|th)?\s+(?:of\s+)?june\b",question,re.I)
+            and re.search(r"\b(?:apply|submit|submission|application)\b",question,re.I))
         ranked=[]
         for r,s in zip(self.rows,similarities):
             matched=bool(re.search(ALIASES[r["passage_id"]],question,re.I))
+            if r["rule_id"] == "closing_date" and dated_enquiry:
+                matched = True
             bonus=(0.02 if r["topic"]==intent else 0.0)+(0.11 if matched else 0.0)
             ranked.append({**r,"similarity":float(s),"boost":bonus,"score":float(s)+bonus})
         return sorted(ranked,key=lambda r:-r["score"])[:3]
