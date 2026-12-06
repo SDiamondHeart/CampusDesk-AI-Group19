@@ -1,0 +1,49 @@
+name: Check Colab setup and retraining
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'CampusDesk_Group19.ipynb'
+      - 'colab_runtime.py'
+      - 'train_evaluate.py'
+      - 'requirements.txt'
+      - '.github/workflows/colab-retraining.yml'
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip ipython jupyter_client
+      - name: Execute setup, inference and fresh training cells
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from IPython.core.interactiveshell import InteractiveShell
+
+          shell = InteractiveShell.instance()
+          notebook = json.loads(Path("CampusDesk_Group19.ipynb").read_text())
+          for index in (2, 3, 5, 7, 9, 11, 12):
+              source = "".join(notebook["cells"][index]["source"])
+              if index == 12:
+                  assert "RETRAIN = False" in source
+                  source = source.replace("RETRAIN = False", "RETRAIN = True")
+              shell.run_cell(source).raise_error()
+
+          run, = Path("runs").glob("training-*")
+          assert (run / "models/intent_encoder/adapter_model.safetensors").stat().st_size > 0
+          metrics = json.loads((run / "evaluation/classifier_metrics.json").read_text())
+          assert sum(metrics["test_count_per_topic"].values()) == 20
+          print("Verified fresh adapter and 20 held-out predictions", metrics)
+          PY
