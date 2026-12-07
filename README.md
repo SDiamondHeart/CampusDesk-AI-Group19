@@ -5,6 +5,7 @@ colorFrom: green
 colorTo: blue
 sdk: gradio
 sdk_version: 5.50.0
+python_version: '3.12'
 app_file: app.py
 pinned: false
 short_description: Bursary helpdesk in English and Nigerian Pidgin
@@ -69,6 +70,8 @@ python app.py --classifier lora
 ```
 
 The baseline and encoder share 80 training, 20 validation and 20 held-out requests. Family IDs keep translations and close paraphrases together. The eight source files, passage permissions and replacement links are in `data/`. To rebuild the index, restart the app. It reads the actual PDFs and CSV and embeds the active passages. To recreate missing authored notices, run `python build_notices.py`. When changing policy text, update its approved bilingual rendering in `ui.py`.
+
+The [7 December guardrail evaluation](evaluation/release-47870834549-1/) recorded 20/20 supported answers, 8/8 missing-information checks and 12/12 bilingual pairs. The four synthetic voice clips still contain transcription errors. Three changed transcripts await human review.
 
 The earlier experiment is preserved in `evaluation/reference/`, including actual model drafts, scores and four synthetic voice traces. The prior institution name occurs in those historic records. The revised gold file uses the Group 19 name. The [6 December regression run](evaluation/release-47593282363-1/) repeats the full assessment after improving deadline retrieval for multi-part questions. It recorded 20/20 supported answers, 8/8 missing-information cases, 12/12 bilingual pairs and 1/4 raw synthetic voice clips preserving key details. The [5 December Group 19 release run](evaluation/release-47490026475-1/) records the classifier reload, typed outputs and four voice traces. See the [technical findings (PDF)](reports/Technical_Findings.pdf) or [plain-text version](reports/Technical_Findings.txt) and the [scoring notes](evaluation/SCORING.md) for denominators, limits and provenance.
 
