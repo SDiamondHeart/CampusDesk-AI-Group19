@@ -1,0 +1,13 @@
+{
+  "evidence_recall_at_3": 0.1,
+  "supported_answers": "2/20",
+  "unknown_handling": "5/8",
+  "correct_bilingual_pairs": "2/12",
+  "voice_key_details_preserved": "pending review of changed transcripts",
+  "typed_latency_median_s": 2.461,
+  "typed_latency_p95_s": 3.381,
+  "system": "baseline",
+  "device": "cpu",
+  "evaluation": "Group 19 corpus; previously used scenarios",
+  "scoring": "Closed-set claim, citation, language and missing-topic checks; no independent human review."
+}

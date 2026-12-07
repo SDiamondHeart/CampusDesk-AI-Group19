@@ -1,0 +1,160 @@
+{
+  "macro_f1": {
+    "baseline": 0.45245726495726496,
+    "encoder": 0.2149122807017544
+  },
+  "labels": [
+    "deadline",
+    "eligibility",
+    "documents",
+    "fees"
+  ],
+  "encoder_confusion": [
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      3,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      5
+    ]
+  ],
+  "predictions": [
+    {
+      "question_id": "deadline-01-en",
+      "topic": "deadline",
+      "baseline": "deadline",
+      "encoder": "eligibility"
+    },
+    {
+      "question_id": "deadline-01-pcm",
+      "topic": "deadline",
+      "baseline": "fees",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "deadline-02-en",
+      "topic": "deadline",
+      "baseline": "deadline",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "deadline-02-pcm",
+      "topic": "deadline",
+      "baseline": "deadline",
+      "encoder": "documents"
+    },
+    {
+      "question_id": "eligibility-01-en",
+      "topic": "eligibility",
+      "baseline": "eligibility",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "eligibility-01-pcm",
+      "topic": "eligibility",
+      "baseline": "eligibility",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "eligibility-07-en",
+      "topic": "eligibility",
+      "baseline": "fees",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "eligibility-07-pcm",
+      "topic": "eligibility",
+      "baseline": "fees",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "eligibility-10-en",
+      "topic": "eligibility",
+      "baseline": "documents",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "eligibility-10-pcm",
+      "topic": "eligibility",
+      "baseline": "fees",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "documents-12-en",
+      "topic": "documents",
+      "baseline": "documents",
+      "encoder": "documents"
+    },
+    {
+      "question_id": "documents-12-pcm",
+      "topic": "documents",
+      "baseline": "documents",
+      "encoder": "eligibility"
+    },
+    {
+      "question_id": "documents-15-en",
+      "topic": "documents",
+      "baseline": "documents",
+      "encoder": "eligibility"
+    },
+    {
+      "question_id": "documents-15-pcm",
+      "topic": "documents",
+      "baseline": "documents",
+      "encoder": "eligibility"
+    },
+    {
+      "question_id": "fees-04-en",
+      "topic": "fees",
+      "baseline": "documents",
+      "encoder": "eligibility"
+    },
+    {
+      "question_id": "fees-04-pcm",
+      "topic": "fees",
+      "baseline": "documents",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "fees-07-en",
+      "topic": "fees",
+      "baseline": "documents",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "fees-07-pcm",
+      "topic": "fees",
+      "baseline": "documents",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "fees-08-en",
+      "topic": "fees",
+      "baseline": "deadline",
+      "encoder": "fees"
+    },
+    {
+      "question_id": "fees-08-pcm",
+      "topic": "fees",
+      "baseline": "eligibility",
+      "encoder": "fees"
+    }
+  ]
+}
