@@ -1,0 +1,65 @@
+name: Verify and publish the CampusDesk Space
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-space.yml'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface-hub>=0.34,<1'
+      - name: Verify the notebook's upload before publishing
+        run: |
+          python - <<'PY'
+          import io, json, os, zipfile
+          from pathlib import Path
+          from unittest.mock import Mock
+          notebook = json.loads(Path("CampusDesk_Group19.ipynb").read_text())
+          cell, = (c for c in notebook["cells"] if c.get("id") == "space-upload" or
+                   (c["cell_type"] == "code" and "def publish_submission(" in "".join(c["source"])))
+          Path(os.environ["RUNNER_TEMP"], "campus_publish.py").write_text("".join(cell["source"]))
+          scope = {}
+          exec(compile("".join(cell["source"]), "colab-publication", "exec"), scope)
+          revision = os.environ["GITHUB_SHA"]
+          api = Mock()
+          api.whoami.return_value = {"name": "dry-run"}
+          api.space_info.return_value.sha = "dry-run-parent"
+          scope["publish_submission"](api, revision)
+          api.create_commit.assert_called_once()
+          commit = api.create_commit.call_args.kwargs
+          assert commit["repo_type"] == "space" and commit["repo_id"] == "SDH16/CampusDesk-AI-Group19"
+          assert commit["parent_commit"] == "dry-run-parent"
+          files = {op.path_in_repo: op.path_or_fileobj for op in commit["operations"]}
+          for path in ["app.py", "runtime.py", "scope.py", "requirements.txt", "README.md", "CampusDesk_Group19.ipynb"]:
+              assert files[path] == Path(path).read_bytes(), path
+          assert b"python_version: '3.12'" in files["README.md"]
+          with zipfile.ZipFile(io.BytesIO(files["CampusDesk_Group19_Submission.zip"])) as z:
+              assert z.testzip() is None
+          print(f"Verified {len(files)} files from {revision}")
+          PY
+      - name: Publish if a Space write credential is configured
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HFToken }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo 'No repository credential configured. Use the publishing cell in section 9 of Colab.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python - <<'PY'
+          import os, runpy
+          from pathlib import Path
+          from huggingface_hub import HfApi
+          publish = runpy.run_path(str(Path(os.environ["RUNNER_TEMP"], "campus_publish.py")))["publish_submission"]
+          receipt = publish(HfApi(token=os.environ["HF_TOKEN"]), os.environ["GITHUB_SHA"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+              print(f"Published {receipt.commit_url}", file=report)
+          PY
