@@ -12,13 +12,14 @@ import torch
 from scipy.signal import resample_poly
 from transformers import AutoModel, AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer, pipeline
 
-from ui import build_interface, parse_decision, qualify_date
+from ui import build_interface, parse_decision, qualify_date, GAPS
+from scope import classify_scope, MESSAGES, MAX_SECONDS
 
 ROOT = Path(__file__).resolve().parent
 NOTICE_DIR = ROOT / "data/notices"
 GENERATOR = "Qwen/Qwen2.5-0.5B-Instruct"
 RETRIEVER = "intfloat/multilingual-e5-small"
-SPEECH = "openai/whisper-tiny"
+SPEECH = "openai/whisper-small"
 RUNTIME_REVISIONS = json.loads((ROOT/"models/runtime_revisions.json").read_text()) if (ROOT/"models/runtime_revisions.json").exists() else {}
 # Course/demo policy terms; boosts are modest and never exclude a document.
 ALIASES = {
@@ -32,15 +33,6 @@ ALIASES = {
     "G-01": r"bursary tab|which tab|printed|drop.off|drop my form|physical|specific portal tab",
     "H-01": r"(?:receipt.{0,35}(?:loss|missing|lost|disappear|get another))|(?:lost|missing).{0,18}receipt|accounts desk|which desk",
 }
-GAP_CUES = {
-    "appeal": r"\bappeal(?:s|ing)?\b",
-    "payment_date": r"\b(?:when|wen) (?:will they |dem (?:go |dey )?|they (?:go )?)pay\b|\b(?:award|money).{0,26}(?:arrive|enter|be paid)|\bhow long.{0,32}(?:award|money)|\bdisburse",
-}
-ROUTING = {
-    "B-01": "deadline", "A-02": "documents", "C-01": "eligibility", "D-01": "eligibility",
-    "E-01": "documents", "F-01": "fees", "F-02": "fees", "G-01": "documents", "H-01": "documents"
-}
-
 def configured(key, model):
     # Local caches are optional; the same pinned public models can be loaded in Colab.
     return os.getenv(f"CAMPUS_{key.upper()}_PATH", model)
@@ -136,72 +128,79 @@ class CampusDesk:
         return self.qwen_tokenizer.decode(generated[0,tokens["input_ids"].shape[1]:],skip_special_tokens=True)
 
     def answer(self,question,language):
-        q=(question or "").strip()
-        if not 1<=len(q)<=800: raise ValueError("Enter a question of 1–800 characters.")
-        start=time.perf_counter()
-        intent=self.predict(q)
-        hits=self.retrieve(q,intent)
-        raw=self.draft(q,hits)
-        # Reject policy facts that happen to be present in the evidence but
-        # that the student did not ask about. Verified prose is not enough.
-        curated_gaps=[key for key,patt in GAP_CUES.items() if re.search(patt,q,re.I)]
-        cleaned=re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$","",raw,flags=re.I).strip()
-        cues={sid for sid,patt in ALIASES.items() if re.search(patt,q,re.I)}
-        if re.search(r"\b[1-9][0-9]?\s+june\b",q,re.I) and re.search(r"\b(?:apply|date|deadline|close)\b",q,re.I):
-            cues.add("B-01")
-        if "appeal" in curated_gaps and "B-01" in cues and not re.search(
-                r"when.{0,35}(?:close|deadline)|(?:what|which|real|final).{0,18}(?:date|deadline)|\b(?:apply|submit) on\b|which day",
-                q,re.I):
-            cues.remove("B-01")
-        money=bool(re.search(r"\b(?:fee|fees|cost|charge|free|amount|price|how much|budget|pay)\b",q,re.I))
-        ids_to_block={"F-01","F-02"} if (not money or
-            ("payment_date" in curated_gaps and not {"F-01","F-02"}.intersection(cues))) else set()
-        if curated_gaps and not cues:
-            ids_to_block=set(ROUTING)
-        # Exact rule mentions are deterministic evidence for a component of a
-        # multi-part question. Use them only if that policy passage was retrieved.
-        retrieved={r["passage_id"] for r in hits}
-        direct = set(cues) & retrieved - ids_to_block
-        if "B-01" in direct and not re.search(r"deadline|close|last day|final (?:bursary |application )?date|last (?:bursary |application )?date|\bapply on\b|\bsubmit on\b|which day|closing date",q,re.I):
-            direct.remove("B-01")
-        if "F-02" in direct and not money:
-            direct.remove("F-02")
-        if curated_gaps and not direct:
-            ids_to_block.update(ROUTING)
-        try:
-            decision=json.loads(cleaned)
-            if isinstance(decision,dict) and isinstance(decision.get("ids"),list) and all(isinstance(x,str) for x in decision["ids"]):
-                model_ids=[sid for sid in decision["ids"] if sid in retrieved and sid not in ids_to_block]
-                chosen=([r["passage_id"] for r in hits if r["passage_id"] in direct]
-                        if direct else model_ids)
-                model_gaps = decision.get("gaps", [])
-                general_gap = isinstance(model_gaps, list) and "other" in model_gaps
-                reported = curated_gaps or (["other"] if general_gap or not chosen else [])
-                cleaned=json.dumps({"ids":chosen,"gaps":reported})
-        except ValueError:
-            if curated_gaps or direct:
-                chosen=[r["passage_id"] for r in hits if r["passage_id"] in direct]
-                cleaned=json.dumps({"ids":chosen,"gaps":curated_gaps})
-        answer,cited,valid=parse_decision(cleaned,hits,language)
-        trace={"classifier":self.classifier,"predicted_intent":intent,"top_three":[r["passage_id"] for r in hits],
-               "cited_ids":cited,"draft_passed_validation":valid,"seconds":round(time.perf_counter()-start,3)}
-        return qualify_date(q,language,answer,cited),trace,hits,raw
+        start = time.perf_counter()
+        reason, requested, gaps = classify_scope(question)
+        position = int(language == "pcm")
+        trace = {"classifier": self.classifier, "predicted_intent": None, "top_three": [],
+                 "cited_ids": [], "draft_passed_validation": False, "generation_used": False}
 
-    def transcribe(self,audio):
-        if audio is None: return ""
-        rate, raw=audio
-        if rate<=0 or not len(raw): return ""
-        samples=raw.astype(np.float32)
-        if np.issubdtype(raw.dtype,np.signedinteger): samples/=abs(np.iinfo(raw.dtype).min)
-        elif np.issubdtype(raw.dtype,np.unsignedinteger):
-            midpoint=(np.iinfo(raw.dtype).max+1)/2; samples=(samples-midpoint)/midpoint
-        if samples.ndim==2: samples=samples.mean(axis=1)
-        if rate!=16000:
-            f=gcd(rate,16000); samples=resample_poly(samples,16000//f,rate//f)
+        def finish(reply, status, hits=(), raw=""):
+            trace.update(status=status, seconds=round(time.perf_counter() - start, 3))
+            return reply, trace, list(hits), raw
+
+        if reason:
+            return finish(MESSAGES[reason][position], reason)
+        if not requested:
+            return finish(" ".join(GAPS[g][position] for g in gaps), "unpublished")
+
+        q = question.strip()
+        intent = self.predict(q)
+        hits = self.retrieve(q, intent)
+        trace["predicted_intent"] = intent
+        candidates = [h for h in hits if h["passage_id"] in requested]
+        if not candidates:
+            return finish(MESSAGES["scope"][position], "insufficient_evidence")
+
+        trace["generation_used"] = True
+        raw = self.draft(q, candidates)
+        # Only a valid selection of a retrieved, requested and still-active fact
+        # can authorise the reviewed wording. Never recover from a bad draft by
+        # displaying the closest passage.
+        _, selected, valid = parse_decision(raw, candidates, language)
+        if not valid or not selected:
+            return finish(MESSAGES["scope"][position], "unverified", raw=raw)
+        available = [h["passage_id"] for h in candidates]
+        missing = requested.difference(available)
+        checked = json.dumps({"ids": available, "gaps": gaps + (["other"] if missing else [])})
+        reply, cited, valid = parse_decision(checked, candidates, language)
+        if not valid or not cited:
+            return finish(MESSAGES["scope"][position], "unverified", raw=raw)
+        trace.update(cited_ids=cited, top_three=[h["passage_id"] for h in hits], draft_passed_validation=True)
+        return finish(qualify_date(q, language, reply, cited), "partial" if gaps or missing else "answered", hits, raw)
+
+    def transcribe(self, audio):
+        if audio is None:
+            return ""
+        rate, raw = audio
+        raw = np.asarray(raw)
+        if not isinstance(rate, (int, np.integer)) or rate <= 0 or raw.ndim not in (1, 2) or not len(raw):
+            raise ValueError("Record a short voice note or type your question.")
+        if len(raw) > rate * MAX_SECONDS:
+            raise ValueError(f"Use a voice note of {MAX_SECONDS} seconds or less.")
+        samples = raw.astype(np.float32)
+        if np.issubdtype(raw.dtype, np.signedinteger):
+            samples /= abs(np.iinfo(raw.dtype).min)
+        elif np.issubdtype(raw.dtype, np.unsignedinteger):
+            midpoint = (int(np.iinfo(raw.dtype).max) + 1) / 2
+            samples = (samples - midpoint) / midpoint
+        if not np.isfinite(samples).all():
+            raise ValueError("The recording contains invalid audio. Please record it again.")
+        if samples.ndim == 2:
+            samples = samples.mean(axis=1)
+        samples -= samples.mean()
+        peak = np.max(np.abs(samples))
+        if peak < 0.001 or len(samples) < 0.20 * rate:
+            return ""
+        samples *= min(8.0, 0.9 / peak)
+        if rate != 16000:
+            factor = gcd(rate, 16000)
+            samples = resample_poly(samples, 16000 // factor, rate // factor)
         if self.speech is None:
-            self.speech=pipeline("automatic-speech-recognition",model=configured("whisper",SPEECH),
-                                 device=0 if self.device=="cuda" else -1,**model_kwargs("whisper"))
-        result=self.speech({"sampling_rate":16000,"raw":samples},generate_kwargs={"task":"transcribe","language":"en"})
+            self.speech = pipeline("automatic-speech-recognition", model=configured("whisper", SPEECH),
+                                   device=0 if self.device == "cuda" else -1, **model_kwargs("whisper"))
+        result = self.speech({"sampling_rate": 16000, "raw": samples},
+                             generate_kwargs={"task": "transcribe", "language": "en", "num_beams": 3,
+                                              "do_sample": False})
         return result["text"].strip()
 
     def interface(self):

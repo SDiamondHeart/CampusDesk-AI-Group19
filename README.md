@@ -19,7 +19,9 @@ A student heard that applications close on 14 June. Another notice moved the dea
 
 ## Start here
 
-In Colab, connect a runtime and run the notebook from the top. A T4 is helpful. The default path loads the shipped classifiers, checks their predictions, calls the retrieval and generation models, transcribes a sample, and opens Gradio. The optional experiment retrains the LoRA adapter in a fresh run directory. In the Space, choose your reply language and ask **“I fit still apply on 12 June? Which paper I need carry?”** Open B-01 for the changed date and A-02 for the attachments. Ask about a late appeal to see how the system handles missing policy.
+In Colab, connect a runtime and run the notebook from the top. A T4 is helpful. The default path loads the shipped classifiers, checks their predictions, calls the retrieval and generation models, transcribes a sample, and opens Gradio. By default the notebook retrains the LoRA adapter in a fresh run directory. In the Space, choose your reply language and ask **“I fit still apply on 12 June? Which paper I need carry?”** Open B-01 for the changed date and A-02 for the attachments. Ask about a late appeal to see how the system handles missing policy.
+
+Ask one question of up to 144 characters. Voice notes allow one speaker and up to 30 seconds. Read and correct the transcript before asking. CampusDesk answers public student policy questions and declines personal records, institutional finances and unpublished tuition amounts. Short or unfamiliar wording may need rephrasing. The new voice model has only been evaluated on synthetic course fixtures; errors in accents, dates and amounts are possible.
 
 For a local Python 3.12 environment, run these commands from the project root.
 
@@ -46,7 +48,7 @@ flowchart TD
   A --> S[Open cited notice and section]
 ```
 
-The deployed classifier uses character TF–IDF and logistic regression. It gives a small ranking boost to one of four topics. E5 still searches every active passage, so a fees prediction can return a required document. A dated replacement retires only the earlier closing-date passage. Qwen generates a structured claim selection from the three retrieved passages. A renderer checks IDs and the wording of the original passage before producing the English or Pidgin answer, checklist and source list. The model can still miss a relevant claim. The trace shows the predicted intent, retrieved IDs, cited IDs and latency.
+The deployed classifier uses character TF–IDF and logistic regression. It gives a small ranking boost to one of four topics. E5 still searches every active passage, so a fees prediction can return a required document. A dated replacement retires only the earlier closing-date passage. Qwen receives the retrieved passages that match an admitted policy topic. A refusal before generation consumes no generator tokens. A renderer checks IDs and the wording of the original passage before producing the English or Pidgin answer, checklist and source list. The model can still miss a relevant claim. The trace shows the predicted intent, retrieved IDs, cited IDs and latency.
 
 | Component | Model or method | Where to inspect it |
 |---|---|---|
@@ -54,7 +56,7 @@ The deployed classifier uses character TF–IDF and logistic regression. It give
 | Fine-tuned intent classifier | `Davlan/afro-xlmr-mini` with rank-8 LoRA and a four-label head | `models/intent_encoder/`, `compare_saved.py` |
 | Passage retrieval | `intfloat/multilingual-e5-small` | `runtime.py`, `corpus.py` |
 | Grounded generation | `Qwen/Qwen2.5-0.5B-Instruct` | `runtime.py`, `ui.py` |
-| Transcription | `openai/whisper-tiny` | `runtime.py` |
+| Transcription | `openai/whisper-small` | `runtime.py` |
 
 ## Reproduce the evidence
 
@@ -79,4 +81,4 @@ The notice collection and labelled examples are fictional. Group 19 permits publ
 - Ibrahim, Bashirudeen Opeyemi. *RAG with LangChain and Chroma*, Week 7, Day 2. The project follows the course sequence of retrieval, evidence, generation and inspection. Its nine active passages fit in an exact in-memory index.
 - Oladipupo, Flora. *Translation and Multilingual Generative AI*, Week 9. The paired tests preserve dates, quantities and negation across languages.
 - *Generative AI with Hugging Face*, Week 6 notebook and Week 10, Day 1, *Risks and Responsible Use*. The capstone brief sets the split, evidence and evaluation requirements.
-- [AfroXLMR-mini](https://huggingface.co/Davlan/afro-xlmr-mini) · [PEFT LoRA](https://huggingface.co/docs/peft/en/package_reference/lora) · [Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small) · [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [Whisper tiny](https://huggingface.co/openai/whisper-tiny) · [Gradio Spaces](https://huggingface.co/docs/hub/spaces-sdks-gradio)
+- [AfroXLMR-mini](https://huggingface.co/Davlan/afro-xlmr-mini) · [PEFT LoRA](https://huggingface.co/docs/peft/en/package_reference/lora) · [Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-small) · [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [Whisper Small](https://huggingface.co/openai/whisper-small) · [Gradio Spaces](https://huggingface.co/docs/hub/spaces-sdks-gradio)

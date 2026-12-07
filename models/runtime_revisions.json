@@ -8,7 +8,7 @@
     "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
   },
   "whisper": {
-    "id": "openai/whisper-tiny",
-    "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"
+    "id": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
   }
 }

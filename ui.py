@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from scope import MAX_CHARS, MAX_SECONDS
 
 # Match reviewed language to the exact original source text, not just its ID.
 # If you edit a notice, review and update its text and both renderings.
@@ -9,50 +10,50 @@ POLICY = {
     "B-01": (
       "This amendment replaces the closing date in Notice A with 10 June 2026. All other requirements in Notice A stand.",
       "Applications close on 10 June 2026, not 14 June.",
-      "Application go close on 10 June 2026, no be 14 June.", "", ""),
+      "Na 10 June 2026 dem go stop to collect form. Di old date na 14 June.", "", ""),
     "A-02": (
       "Attach a student ID and a semester fee receipt to your application.",
       "You need a student ID and a semester fee receipt.",
-      "You need student ID and semester fee receipt.",
-      "Attach your student ID and semester fee receipt.", "Attach your student ID and semester fee receipt."),
+      "Na two things you need: your student ID and di receipt for dis semester school fees.",
+      "Attach your student ID and semester fee receipt.", "Join di two of dem to your form before you send am."),
     "C-01": (
       "The bursary is open to full-time undergraduate students currently enrolled at the institution served by Gen AI Group 19 Bursary.",
       "The bursary is for full-time undergraduates currently enrolled at the institution served by Gen AI Group 19 Bursary.",
-      "Dis bursary na for full-time undergraduates wey dey study now for di school wey Gen AI Group 19 Bursary dey serve.", "", ""),
+      "Na full-time undergraduate wey still dey study for di school wey Gen AI Group 19 Bursary dey serve fit apply.", "", ""),
     "D-01": (
       "Students in 100, 200, 300 or 400 level meet the study-level requirement.",
       "Students in 100, 200, 300 or 400 level meet the study-level requirement.",
-      "If you dey 100, 200, 300 or 400 level, you meet di level rule.", "", ""),
+      "If you dey 100, 200, 300 or 400 level, your level qualify.", "", ""),
     "E-01": (
       "Use the semester fee receipt issued by the student portal. Bank transfer screenshots are not accepted as fee receipts.",
       "Use the semester fee receipt from the student portal. Bank transfer screenshots are not accepted.",
-      "Use di semester fee receipt from student portal. Dem no dey accept bank transfer screenshot.",
-      "Get the receipt from the student portal.", "Collect di receipt from student portal."),
+      "Na di school fees receipt wey student portal issue for dis semester dem dey collect. Screenshot of bank transfer no go do.",
+      "Get the receipt from the student portal.", "Download your receipt from di student portal."),
     "F-01": ("The bursary application fee is NGN 0.",
-      "Applying is free (NGN 0).", "You no go pay to apply (NGN 0).", "", ""),
+      "Applying is free (NGN 0).", "Di form dey free. You no need pay anything to apply (NGN 0).", "", ""),
     "F-02": ("Replacing a lost student ID costs NGN 1500.",
-      "Replacing a lost student ID costs NGN 1,500.", "If your student ID loss, replacement na NGN 1,500.", "", ""),
+      "Replacing a lost student ID costs NGN 1,500.", "If your student ID don lost, na NGN 1,500 you go pay to get another one.", "", ""),
     "G-01": (
       "Submit your application and attachments through the Bursary tab in the student portal. Printed applications are not accepted.",
       "Submit through the Bursary tab in the student portal. Printed applications are not accepted.",
-      "Submit am for di Bursary tab inside student portal. Dem no dey accept printed application.",
+      "Send your form and di papers wey follow am through di Bursary tab for student portal. Dem no dey collect paper form.",
       "Open the Bursary tab in the student portal.", "Open di Bursary tab for student portal."),
     "H-01": (
       "For a copy of a lost semester fee receipt, contact the Accounts Desk using the email address listed on the student portal.",
       "To replace a lost receipt, contact the Accounts Desk using the email listed on the student portal.",
-      "If your receipt loss, contact Accounts Desk with di email wey dey student portal.", "", ""),
+      "If you no fit find your receipt, use di email wey dey student portal write Accounts Desk make dem send you another copy.", "", ""),
 }
 GAPS = {
     "appeal": ("The notices do not say whether late appeals are available or how to file one.",
-               "Di notices no talk whether you fit appeal late or how you go do am."),
+               "Di notices no talk whether dem dey hear appeal if you miss di deadline, or how to ask for one."),
     "payment_date": ("The notices do not say when the award is paid.",
-                     "Di notices no talk when dem go pay di bursary money."),
+                     "Dem never put when dem go pay di bursary money for these notices."),
     "other": ("The notices do not settle the remaining part of your question.",
-              "Di notices no answer di remaining part of your question."),
+              "Di other part wey you ask no dey inside these notices."),
 }
 UNAVAILABLE = (
-    "I couldn’t verify an answer from the notices. Try rephrasing or check the passages below.",
-    "I no fit confirm answer from di notices. Try ask am another way or check di passages below.",
+    "I couldn’t verify an answer from the notices. Try rephrasing.",
+    "I no fit confirm answer from di notices. Try ask am another way.",
 )
 
 
@@ -120,30 +121,19 @@ def qualify_date(question, language, answer, ids):
     return answer
 
 
-def run_question(question, language, predict, retrieve, generate):
-    question = (question or "").strip()
-    if not question or len(question) > 800:
-        raise ValueError("Enter a question of 1–800 characters.")
-    intent = str(predict(question))
-    hits = retrieve(question, intent)
-    answer, cited, valid = parse_decision(generate(select_messages(question, hits)), hits, language)
-    answer = qualify_date(question, language, answer, cited)
-    return answer, {"predicted_intent": intent, "top_three": [h["passage_id"] for h in hits],
-                    "cited_ids": cited, "draft_passed_validation": valid}, hits
-
-
-def build_interface(predict, retrieve, generate, transcribe, notice_dir, answerer=None):
+def build_interface(predict, retrieve, generate, transcribe, notice_dir, *, answerer):
     import gradio as gr
     with gr.Blocks(title="CampusDesk AI", delete_cache=(600, 600), analytics_enabled=False) as demo:
-        gr.Markdown("# CampusDesk AI\nAsk about the fictional Gen AI Group 19 Bursary. "
-                    "Use fictional details only. Audio is transcribed in this Python runtime. "
-                    "Temporary Gradio files are cleared periodically; the app does not keep a question log.")
+        gr.Markdown("# CampusDesk AI\nAsk one short question about Gen AI Group 19 Bursary. "
+                    "Try *When does the bursary close?* or *Which paper I need carry?* "
+                    "Use English or Nigerian Pidgin. Leave out personal details, student records and school accounts.")
         language = gr.Radio([("English", "en"), ("Nigerian Pidgin", "pcm")], value="en", label="Reply language")
         with gr.Accordion("Record or upload a short voice note", open=False):
-            audio = gr.Audio(sources=["microphone", "upload"], type="numpy", label="Voice note (max 30 seconds)")
+            audio = gr.Audio(sources=["microphone", "upload"], type="numpy", max_length=MAX_SECONDS, label="One speaker • up to 30 seconds")
             to_text = gr.Button("Transcribe")
-            raw = gr.Textbox(label="Raw transcript", interactive=False)
-        question = gr.Textbox(label="Type a question or edit the transcript", lines=3)
+            raw = gr.Textbox(label="What CampusDesk heard", interactive=False)
+        question = gr.Textbox(label=f"Your question • up to {MAX_CHARS} characters", max_length=MAX_CHARS, lines=2,
+                              info="After transcription, read the words below and correct any names, dates or amounts before pressing Ask.")
         ask = gr.Button("Ask CampusDesk", variant="primary")
         answer = gr.Markdown()
         trace = gr.JSON(label="How the answer was found")
@@ -155,32 +145,30 @@ def build_interface(predict, retrieve, generate, transcribe, notice_dir, answere
         def asr(audio_input):
             if audio_input is None:
                 raise gr.Error("Record or upload audio first, or type your question.")
-            rate, samples = audio_input
-            if rate <= 0 or len(samples) / rate > 30:
-                raise gr.Error("Keep the voice note under 30 seconds, or type your question.")
             try:
                 result = transcribe(audio_input)
-            except Exception as exc:
-                raise gr.Error("Transcription failed. You can still type your question.") from exc
+            except ValueError as exc:
+                gr.Warning(str(exc))
+                return "", ""
+            except Exception:
+                gr.Warning("Transcription was unavailable. Please record again or type your question.")
+                return "", ""
             if not result:
-                raise gr.Error("No speech was transcribed. Try again or type your question.")
+                gr.Warning("I could not hear clear speech. Try recording closer to the microphone.")
+                return "", ""
+            if len(result) > MAX_CHARS:
+                gr.Warning("Please shorten the transcript before asking.")
             return result, result
 
         def answer_question(q, lang):
-            try:
-                if answerer is None:
-                    reply, details, hits = run_question(q, lang, predict, retrieve, generate)
-                else:
-                    reply, details, hits, _ = answerer(q, lang)
-            except ValueError as exc:
-                raise gr.Error(str(exc)) from exc
-            ordered = list(dict.fromkeys(details["cited_ids"] + details["top_three"]))
+            reply, details, hits, _ = answerer(q, lang)
+            ordered = details["cited_ids"]
             if details["cited_ids"]:
                 label = "Wia di answer come from" if lang == "pcm" else "Sources"
                 by_id = {row["passage_id"]: row for row in hits}
                 sources = [f"- **{sid}** · {by_id[sid]['file_name']} · {by_id[sid]['locator']} · {by_id[sid]['published_on']}" for sid in details["cited_ids"]]
                 reply += "\n\n**" + label + "**\n" + "\n".join(sources)
-            return reply, details, hits, gr.Dropdown(choices=ordered, value=None, interactive=True), "", None
+            return reply, details, hits, gr.Dropdown(choices=ordered, value=None, interactive=bool(ordered)), "", None
 
         def open_source(sid, rows):
             row = next((r for r in rows if r["passage_id"] == sid), None)

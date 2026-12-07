@@ -34,8 +34,12 @@ jobs:
 
           shell = InteractiveShell.instance()
           notebook = json.loads(Path("CampusDesk_Group19.ipynb").read_text())
-          for index in (2, 3, 5, 7, 9, 11, 12):
-              source = "".join(notebook["cells"][index]["source"])
+          for cell in notebook["cells"]:
+              source = "".join(cell["source"])
+              if cell["cell_type"] == "markdown" and source.startswith("## 5 ·"):
+                  break
+              if cell["cell_type"] != "code":
+                  continue
               shell.run_cell(source).raise_error()
 
           run, = Path("runs").glob("training-*")
