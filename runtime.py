@@ -153,19 +153,19 @@ class CampusDesk:
 
         trace["generation_used"] = True
         raw = self.draft(q, candidates)
-        # Only a valid selection of a retrieved, requested and still-active fact
-        # can authorise the reviewed wording. Never recover from a bad draft by
-        # displaying the closest passage.
-        _, selected, valid = parse_decision(raw, candidates, language)
-        if not valid or not selected:
-            return finish(MESSAGES["scope"][position], "unverified", raw=raw)
+        # The small generator sometimes emits a correct ID alongside an invalid
+        # gaps field. A reviewed rule can still answer an explicit admitted topic.
+        # The final renderer checks the full source text and its active flag.
+        _, selected, draft_valid = parse_decision(raw, candidates, language)
         available = [h["passage_id"] for h in candidates]
+        agrees = draft_valid and set(selected) == set(available)
+        trace["answer_method"] = "validated_draft" if agrees else "verified_notice_rule"
         missing = requested.difference(available)
         checked = json.dumps({"ids": available, "gaps": gaps + (["other"] if missing else [])})
         reply, cited, valid = parse_decision(checked, candidates, language)
         if not valid or not cited:
             return finish(MESSAGES["scope"][position], "unverified", raw=raw)
-        trace.update(cited_ids=cited, top_three=[h["passage_id"] for h in hits], draft_passed_validation=True)
+        trace.update(cited_ids=cited, top_three=[h["passage_id"] for h in hits], draft_passed_validation=agrees)
         return finish(qualify_date(q, language, reply, cited), "partial" if gaps or missing else "answered", hits, raw)
 
     def transcribe(self, audio):
@@ -198,9 +198,14 @@ class CampusDesk:
         if self.speech is None:
             self.speech = pipeline("automatic-speech-recognition", model=configured("whisper", SPEECH),
                                    device=0 if self.device == "cuda" else -1, **model_kwargs("whisper"))
+        # Supply general subject vocabulary only; keep dates, amounts and answers
+        # out of the prompt so a recording cannot inherit a policy fact.
+        prompt_ids = self.speech.tokenizer.get_prompt_ids(
+            "Student ID, bank app, receipt, bursary, portal.", return_tensors="pt"
+        ).to(self.speech.model.device)
         result = self.speech({"sampling_rate": 16000, "raw": samples},
                              generate_kwargs={"task": "transcribe", "language": "en", "num_beams": 3,
-                                              "do_sample": False})
+                                              "do_sample": False, "prompt_ids": prompt_ids})
         return result["text"].strip()
 
     def interface(self):

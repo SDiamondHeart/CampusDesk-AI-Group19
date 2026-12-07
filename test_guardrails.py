@@ -35,6 +35,24 @@ class ScopeTests(unittest.TestCase):
                     self.assertFalse(trace["draft_passed_validation"])
                     self.assertEqual((hits, trace["cited_ids"], draft), ([], [], ""))
 
+    def test_malformed_draft_needs_verified_evidence(self):
+        from runtime import CampusDesk
+        from ui import POLICY
+        desk = CampusDesk.__new__(CampusDesk)
+        desk.classifier = "baseline"
+        desk.predict = lambda _: "deadline"
+        row = {"passage_id": "B-01", "active": True, "text": POLICY["B-01"][0]}
+        desk.retrieve = lambda *_: [row]
+        desk.draft = lambda *_: "invalid JSON"
+        reply, trace, _, _ = desk.answer("When is the deadline?", "en")
+        self.assertEqual(trace["cited_ids"], ["B-01"])
+        self.assertFalse(trace["draft_passed_validation"])
+        self.assertIn("10 June 2026", reply)
+        row["text"] = "Withdrawn notice"
+        _, trace, hits, _ = desk.answer("When is the deadline?", "en")
+        self.assertFalse(trace["cited_ids"])
+        self.assertFalse(hits)
+
     def test_audio_limits_before_loading_model(self):
         import numpy as np
         from runtime import CampusDesk

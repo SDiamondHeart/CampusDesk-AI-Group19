@@ -17,6 +17,7 @@ MESSAGES = {
 }
 
 PRIVATE = re.compile(
+    r"\b(?:what(?: is|.s)|show|give|tell|find|look up)\b.{0,18}\b(?:my|his|her|their) (?:student )?(?:id|number|email|address|details|balance)\b|"
     r"@|https?://|\bwww\.|\b\d(?:[\s().-]*\d){6,}|\b[a-z]{1,8}[/_-]?\d{4,}|"
     r"\b(?:bvn|nin|password|pin code|otp|phone number|mobile number|matric|salary|salaries|payroll|grades?|gpa|cgpa|"
     r"bank account|account number|home address|private|personal|database|roster|contact details|date of birth|student records?)\b|"
@@ -53,6 +54,8 @@ RULES = {
 # Admitted vocabulary limits the meaning of otherwise ambiguous words like
 # "deadline" and "screenshot". Unrecognised topics get no model call.
 WORDS = set("""
+th st nd rd dat one dem carry enta comot abeg carry come comot biko pls enrolment card photocopy needa dey gimme of a na fit o oo ooo oya tell sef first particular level latest wetin wia for don land upload documents
+
 a abeg about accepted account accounts actually address after again against ago ai alert all
 allowance allowed alone already also am amendment amount an and another any anybody app appeal
 appealing appeals application applications applied apply applyin applying are aren arrive as ask at
@@ -96,7 +99,7 @@ def classify_scope(question):
         return "private", set(), []
     if FINANCE.search(q):
         return "finance", set(), []
-    if TUITION.search(q) and (PRICE.search(q) or "receipt" not in q):
+    if TUITION.search(q) and ("receipt" not in q or re.search(r"how much|amount|price|cost", q)):
         return "tuition", set(), []
     if UNKNOWN_DETAIL.search(q):
         return "scope", set(), []
