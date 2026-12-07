@@ -63,3 +63,40 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
               print(f"Published {receipt.commit_url}", file=report)
           PY
+      - name: Check the public Space and exercise both answer paths when running
+        run: |
+          python -m pip install 'gradio-client==1.14.0'
+          python - <<'PY'
+          import json, time
+          from gradio_client import Client
+          from huggingface_hub import HfApi
+
+          space = "SDH16/CampusDesk-AI-Group19"
+          hub = HfApi()
+          for attempt in range(24):
+              info = hub.space_info(space)
+              stage = info.runtime.stage
+              print(f"Space {info.sha[:12]}: {stage}", flush=True)
+              if stage == "RUNNING":
+                  break
+              if stage not in {"BUILDING", "RUNNING_BUILDING", "APP_STARTING"}:
+                  raise RuntimeError(f"Live checks require a running Space. Current stage: {stage}")
+              time.sleep(10)
+          else:
+              raise TimeoutError("The Space is still starting")
+
+          client = Client(space)
+          for question, language, expected in [
+              ("How much did the school make this year?", "en", None),
+              ("Which paper I need carry?", "pcm", "A-02"),
+          ]:
+              reply, trace, *_ = client.predict(question, language, api_name="/ask_bursary")
+              if isinstance(trace, str):
+                  trace = json.loads(trace)
+              assert reply
+              if expected:
+                  assert expected in trace["cited_ids"] and expected in reply, (reply, trace)
+              else:
+                  assert trace["generation_used"] is False and trace["cited_ids"] == [], (reply, trace)
+              print(language, trace["status"], trace["cited_ids"])
+          PY
