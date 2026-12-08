@@ -4,7 +4,7 @@ emoji: 🎓
 colorFrom: green
 colorTo: blue
 sdk: gradio
-sdk_version: 5.50.0
+sdk_version: 6.33.0
 python_version: '3.12'
 app_file: app.py
 pinned: false
@@ -24,12 +24,14 @@ In Colab, connect a runtime and run the notebook from the top. A T4 is helpful. 
 
 Ask one question of up to 144 characters. Voice notes allow one speaker and up to 30 seconds. Read and correct the transcript before asking. CampusDesk answers public student policy questions and declines personal records, institutional finances and unpublished tuition amounts. Short or unfamiliar wording may need rephrasing. The new voice model has only been evaluated on synthetic course fixtures; errors in accents, dates and amounts are possible.
 
-For a local Python 3.12 environment, run these commands from the project root.
+The Space uses Python 3.12. Spaces reads the Gradio version from `sdk_version` in this README. Colab and local installs read the same setting through `install_app.py`. Shared model and data dependencies live in `requirements.txt`. Use a fresh Python 3.12 environment and run these commands from the project root.
 
 ```sh
-python -m pip install -r requirements.txt
+python install_app.py
 python app.py
 ```
+
+The Colab link above opens the notebook on GitHub’s main branch. Changes to the app, notebook or dependencies trigger the Space publishing workflow. Automatic publication uses the repository’s `HF_TOKEN` or `HFToken` Actions secret with write access to the Space. Section 9 of the notebook can publish the same release from Colab.
 
 Open the local address printed by Gradio. First launch needs internet access to download the pinned public model bases. In Colab the temporary Gradio URL is shareable while the runtime is active. The permanent public demo is the Space linked above. To use speech, record or upload up to 30 seconds, press **Transcribe**, correct the text, choose the reply language, and press **Ask CampusDesk**. Typing directly uses the same answer path.
 

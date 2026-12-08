@@ -6,6 +6,8 @@ on:
       - 'CampusDesk_Group19.ipynb'
       - 'train_evaluate.py'
       - 'requirements.txt'
+      - 'install_app.py'
+      - 'README.md'
       - '.github/workflows/colab-retraining.yml'
 jobs:
   notebook:

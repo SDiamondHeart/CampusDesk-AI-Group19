@@ -129,7 +129,7 @@ def build_interface(predict, retrieve, generate, transcribe, notice_dir, *, answ
                     "Use English or Nigerian Pidgin. Leave out personal details, student records and school accounts.")
         language = gr.Radio([("English", "en"), ("Nigerian Pidgin", "pcm")], value="en", label="Reply language")
         with gr.Accordion("Record or upload a short voice note", open=False):
-            audio = gr.Audio(sources=["microphone", "upload"], type="numpy", max_length=MAX_SECONDS, label="One speaker • up to 30 seconds")
+            audio = gr.Audio(sources=["microphone", "upload"], type="numpy", label=f"One speaker • up to {MAX_SECONDS} seconds")
             to_text = gr.Button("Transcribe")
             raw = gr.Textbox(label="What CampusDesk heard", interactive=False)
         question = gr.Textbox(label=f"Your question • up to {MAX_CHARS} characters", max_length=MAX_CHARS, lines=2,
@@ -182,5 +182,5 @@ def build_interface(predict, retrieve, generate, transcribe, notice_dir, *, answ
 
         to_text.click(asr, audio, [raw, question], api_name="transcribe_note")
         ask.click(answer_question, [question, language], [answer, trace, passage_state, source_choice, original, file], api_name="ask_bursary")
-        source_choice.change(open_source, [source_choice, passage_state], [original, file], api_name=False)
+        source_choice.change(open_source, [source_choice, passage_state], [original, file], api_visibility="private")
     return demo

@@ -5,18 +5,28 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish-space.yml'
+      - '*.py'
+      - '*.ipynb'
+      - 'README.md'
+      - 'requirements.txt'
+      - 'data/**'
+      - 'models/**'
+      - 'reports/**'
 permissions:
   contents: read
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'huggingface-hub>=0.34,<1'
+      - name: Install the release client
+        run: |
+          gradio_version=$(python -c 'from install_app import sdk_version; print(sdk_version())')
+          python -m pip install "gradio==$gradio_version"
       - name: Verify the notebook's upload before publishing
         run: |
           python - <<'PY'
@@ -41,12 +51,14 @@ jobs:
           files = {op.path_in_repo: op.path_or_fileobj for op in commit["operations"]}
           for path in ["app.py", "runtime.py", "scope.py", "requirements.txt", "README.md", "CampusDesk_Group19.ipynb"]:
               assert files[path] == Path(path).read_bytes(), path
+          assert files["install_app.py"] == Path("install_app.py").read_bytes()
           assert b"python_version: '3.12'" in files["README.md"]
           with zipfile.ZipFile(io.BytesIO(files["CampusDesk_Group19_Submission.zip"])) as z:
               assert z.testzip() is None
           print(f"Verified {len(files)} files from {revision}")
           PY
       - name: Publish if a Space write credential is configured
+        id: deploy
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HFToken }}
         run: |
@@ -62,21 +74,27 @@ jobs:
           receipt = publish(HfApi(token=os.environ["HF_TOKEN"]), os.environ["GITHUB_SHA"])
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
               print(f"Published {receipt.commit_url}", file=report)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"revision={receipt.oid}", file=output)
           PY
-      - name: Check the public Space and exercise both answer paths when running
+      - name: Check the published Space and exercise both answer paths
+        if: steps.deploy.outputs.revision != ''
+        env:
+          DEPLOYED_SPACE_REVISION: ${{ steps.deploy.outputs.revision }}
         run: |
-          python -m pip install 'gradio-client==1.14.0'
           python - <<'PY'
-          import json, time
+          import json, os, time
           from gradio_client import Client
           from huggingface_hub import HfApi
 
           space = "SDH16/CampusDesk-AI-Group19"
           hub = HfApi()
-          for attempt in range(24):
+          for attempt in range(145):
               info = hub.space_info(space)
               stage = info.runtime.stage
               print(f"Space {info.sha[:12]}: {stage}", flush=True)
+              if info.sha != os.environ["DEPLOYED_SPACE_REVISION"]:
+                  raise RuntimeError(f"Space moved to another revision: {info.sha}")
               if stage == "RUNNING":
                   break
               if stage not in {"BUILDING", "RUNNING_BUILDING", "APP_STARTING"}:
@@ -86,6 +104,8 @@ jobs:
               raise TimeoutError("The Space is still starting")
 
           client = Client(space)
+          from install_app import sdk_version
+          assert client.config["version"] == sdk_version(), client.config["version"]
           for question, language, expected in [
               ("How much did the school make this year?", "en", None),
               ("Which paper I need carry?", "pcm", "A-02"),

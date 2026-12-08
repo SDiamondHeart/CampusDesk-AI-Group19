@@ -74,7 +74,7 @@ class CampusDesk:
         gen=configured("qwen",GENERATOR)
         self.qwen_tokenizer=AutoTokenizer.from_pretrained(gen,**model_kwargs("qwen"))
         self.qwen=AutoModelForCausalLM.from_pretrained(
-            gen,torch_dtype=torch.float16 if self.device=="cuda" else torch.float32,
+            gen,dtype=torch.float16 if self.device=="cuda" else torch.float32,
             use_safetensors=True,**model_kwargs("qwen")).to(self.device).eval()
         self.speech=None
 
