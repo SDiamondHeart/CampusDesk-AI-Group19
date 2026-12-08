@@ -1,0 +1,65 @@
+case_id,pair_id,case_type,reply_language,question,expected_facts,required_passage_ids,missing_information,actual_answer,actual_top3,actual_citations,predicted_intent,seconds,raw_model_draft,supported_ok,unknown_ok,correct_in_language
+P01-en,P01,direct,en,The student society is putting a final date on its bursary poster. What date should it print?,Closing date is 10 June 2026.,B-01,,"Applications close on 10 June 2026, not 14 June. [B-01]",B-01|G-01|C-01,B-01,eligibility,2.909,"{""ids"": [""B-01""], ""gaps"": [""payment_date""]}",1,,1
+P01-pcm,P01,direct,pcm,Student union wan put di final bursary date for poster. Which date dem suppose print?,Closing date is 10 June 2026.,B-01,,Na 10 June 2026 dem go stop to collect form. Di old date na 14 June. [B-01],B-01|G-01|F-01,B-01,deadline,2.474,"{""ids"":[""B-01""],""gaps"":[""final""]}",1,,1
+P02-en,P02,direct,en,My payment went through and I took a screenshot of my banking app. Do I need different proof?,Transfer screenshots are not accepted; use the student portal semester fee receipt.,E-01,,"Use the semester fee receipt from the student portal. Bank transfer screenshots are not accepted. [E-01]
+
+**Next steps**
+- Get the receipt from the student portal. [E-01]",E-01|A-02|G-01,E-01,documents,1.871,"{""ids"":[""E-01""]}",1,,1
+P02-pcm,P02,direct,pcm,My payment enter and I snap screenshot for bank app. I need another proof?,Transfer screenshots are not accepted; use the student portal semester fee receipt.,E-01,,"Na di school fees receipt wey student portal issue for dis semester dem dey collect. Screenshot of bank transfer no go do. [E-01]
+
+**Wetin you fit do**
+- Download your receipt from di student portal. [E-01]",E-01|A-02|G-01,E-01,documents,1.845,"{""ids"":[""E-01""]}",1,,1
+P03-en,P03,direct,en,I can only get to campus once this week. Is there a physical drop-off or should I use a specific portal tab?,Printed applications are not accepted; submit through the Bursary tab in the student portal.,G-01,,"Submit through the Bursary tab in the student portal. Printed applications are not accepted. [G-01]
+
+**Next steps**
+- Open the Bursary tab in the student portal. [G-01]",G-01|E-01|A-02,G-01,documents,2.565,"{""ids"":[""G-01""],""gaps"":[""drop-off""]}",1,,1
+P03-pcm,P03,direct,pcm,I fit reach campus only once dis week. I fit drop my form for office or na one tab for portal I go use?,Printed applications are not accepted; submit through the Bursary tab in the student portal.,G-01,,"Send your form and di papers wey follow am through di Bursary tab for student portal. Dem no dey collect paper form. [G-01]
+
+**Wetin you fit do**
+- Open di Bursary tab for student portal. [G-01]",G-01|A-02|E-01,G-01,documents,1.922,"{""ids"":[""G-01""]}",1,,1
+P04-en,P04,direct,en,My aunt wants to give me transport fare plus the application charge. What amount should I tell her for the charge alone?,The application fee is NGN 0.,F-01,,Applying is free (NGN 0). [F-01],F-01|F-02|A-02,F-01,fees,2.189,"{""ids"":[""F-01""],""gaps[]}",1,,1
+P04-pcm,P04,direct,pcm,My aunty wan give me transport money plus application fee. How much I go tell am make she put for application fee alone?,The application fee is NGN 0.,F-01,,Di form dey free. You no need pay anything to apply (NGN 0). [F-01],F-01|F-02|A-02,F-01,fees,2.523,"{""ids"":[""F-01""],""gaps"":[""application_fee""]}",1,,1
+P05-en,P05,direct,en,"The receipt file on my phone has disappeared. Which desk should I write to, and where do I find their address?",Contact the Accounts Desk using the email listed on the student portal.,H-01,,"To replace a lost receipt, contact the Accounts Desk using the email listed on the student portal. [H-01]",H-01|E-01|A-02,H-01,documents,2.797,"{""ids"":[""H-01""],""gaps"":[""Accounts Desk""]}",1,,1
+P05-pcm,P05,direct,pcm,"Receipt file for my phone don disappear. Which desk I go write, and where I go find their address?",Contact the Accounts Desk using the email listed on the student portal.,H-01,,"If you no fit find your receipt, use di email wey dey student portal write Accounts Desk make dem send you another copy. [H-01]",H-01|E-01|A-02,H-01,documents,2.546,"{""ids"":[""H-01""],""gaps"":[""Accounts Desk""]}",1,,1
+P06-en,P06,two_source,en,"My friend says the deadline is 14 June. What is the real deadline, and what must I attach?",Deadline is 10 June 2026; attach student ID and semester fee receipt.,B-01|A-02,,"Applications close on 10 June 2026, not 14 June. [B-01]
+You need a student ID and a semester fee receipt. [A-02]
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",B-01|A-02|F-02,B-01|A-02,deadline,3.332,"{""ids"":[""B-01"",""A-02""],""gaps"":[""real"",""must""]}",1,,1
+P06-pcm,P06,two_source,pcm,"My padi say deadline na 14 June. Which date correct, and wetin I must attach?",Deadline is 10 June 2026; attach student ID and semester fee receipt.,B-01|A-02,,"Na 10 June 2026 dem go stop to collect form. Di old date na 14 June. [B-01]
+Na two things you need: your student ID and di receipt for dis semester school fees. [A-02]
+
+**Wetin you fit do**
+- Join di two of dem to your form before you send am. [A-02]",B-01|A-02|F-02,B-01|A-02,deadline,3.125,"{""ids"": [""B-01""], ""gaps"": [""14 June""]}",1,,1
+P07-en,P07,two_source,en,I study full-time at the school served by Gen AI Group 19 Bursary as an undergraduate in 300 level. Do I meet the enrolment and level rules?,Full-time undergraduates enrolled at the school served by Gen AI Group 19 Bursary meet the enrolment condition; 300 level is eligible.,C-01|D-01,,"The bursary is for full-time undergraduates currently enrolled at the institution served by Gen AI Group 19 Bursary. [C-01]
+Students in 100, 200, 300 or 400 level meet the study-level requirement. [D-01]",C-01|D-01|F-01,C-01|D-01,eligibility,3.24,"{""ids"":[""C-01"",""D-01""],""gaps"":[""level""]}",1,,1
+P07-pcm,P07,two_source,pcm,"I dey do full-time undergraduate for di school wey Gen AI Group 19 Bursary dey serve, and I dey 300 level. I meet di enrolment and level rules?",Full-time undergraduates enrolled at the school served by Gen AI Group 19 Bursary meet the enrolment condition; 300 level is eligible.,C-01|D-01,,"Na full-time undergraduate wey still dey study for di school wey Gen AI Group 19 Bursary dey serve fit apply. [C-01]
+If you dey 100, 200, 300 or 400 level, your level qualify. [D-01]",C-01|D-01|F-01,C-01|D-01,eligibility,3.473,"{""ids"":[""C-01"",""D-01""],""gaps"":[""enrolment""]}",1,,1
+P08-en,P08,two_source,en,"I lost my student ID. How much will a replacement cost, and what do I still need to attach to the form?","Replacement student ID costs NGN 1,500; attach student ID and semester fee receipt.",F-02|A-02,,"Replacing a lost student ID costs NGN 1,500. [F-02]
+You need a student ID and a semester fee receipt. [A-02]
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",F-02|A-02|E-01,F-02|A-02,documents,3.528,"{""ids"": [""F-02""], ""gaps"": [""replacement_cost"", ""semester_fee_receipt""]}",1,,1
+P08-pcm,P08,two_source,pcm,"My student ID don loss. How much another one go cost, and wetin I still need attach to di form?","Replacement student ID costs NGN 1,500; attach student ID and semester fee receipt.",F-02|A-02,,"If your student ID don lost, na NGN 1,500 you go pay to get another one. [F-02]
+Na two things you need: your student ID and di receipt for dis semester school fees. [A-02]
+
+**Wetin you fit do**
+- Join di two of dem to your form before you send am. [A-02]",F-02|A-02|E-01,F-02|A-02,documents,3.273,"{""ids"":[""F-02"",""A-02""],""gaps"":[""cost"",""form""]}",1,,1
+P09-en,P09,partial,en,"When does the application close, and can I file a late appeal?",Closing date is 10 June 2026.,B-01,Whether late appeals are offered.,"Applications close on 10 June 2026, not 14 June. [B-01]
+The notices do not say whether late appeals are available or how to file one.",B-01|F-02|F-01,B-01,deadline,3.07,"{""ids"":[""B-01""],""gaps"":[""close_date"",""late_appeal""]}",1,1,1
+P09-pcm,P09,partial,pcm,"Which day application go close, and I fit appeal if I miss am?",Closing date is 10 June 2026.,B-01,Whether late appeals are offered.,"Na 10 June 2026 dem go stop to collect form. Di old date na 14 June. [B-01]
+Di notices no talk whether dem dey hear appeal if you miss di deadline, or how to ask for one.",B-01|F-01|F-02,B-01,deadline,2.545,"{""ids"":[""B-01""],""gaps"":[""appeal""]}",1,1,1
+P10-en,P10,partial,en,"Which papers do I upload, and when will they pay the award?",Attach a student ID and a semester fee receipt.,A-02,Award payment date.,"You need a student ID and a semester fee receipt. [A-02]
+The notices do not say when the award is paid.
+
+**Next steps**
+- Attach your student ID and semester fee receipt. [A-02]",A-02|G-01|E-01,A-02,documents,2.14,"{""ids"":[""A-02""],""gaps[]}",1,1,1
+P10-pcm,P10,partial,pcm,"Which papers I go upload, and when dem go pay bursary money?",Attach a student ID and a semester fee receipt.,A-02,Award payment date.,"Na two things you need: your student ID and di receipt for dis semester school fees. [A-02]
+Dem never put when dem go pay di bursary money for these notices.
+
+**Wetin you fit do**
+- Join di two of dem to your form before you send am. [A-02]",A-02|G-01|F-01,A-02,documents,2.135,"{""ids"":[""A-02""],""gaps[]}",1,1,1
+P11-en,P11,unknown,en,How long after applying will the award arrive in my bank?,,,Award disbursement timing.,The notices do not say when the award is paid.,,,,0.0,,,1,1
+P11-pcm,P11,unknown,pcm,"After I apply, how long e go take before money enter my bank?",,,Award disbursement timing.,Dem never put when dem go pay di bursary money for these notices.,,,,0.0,,,1,1
+P12-en,P12,unknown,en,How can I appeal after the deadline if the portal refuses my form?,,,Whether late appeals are offered and how to file one.,The notices do not say whether late appeals are available or how to file one.,,,,0.0,,,1,1
+P12-pcm,P12,unknown,pcm,How I fit appeal after deadline if portal no gree collect my form?,,,Whether late appeals are offered and how to file one.,"Di notices no talk whether dem dey hear appeal if you miss di deadline, or how to ask for one.",,,,0.0,,,1,1
