@@ -13,6 +13,8 @@ def build_demo(classifier="auto"):
     desk = CampusDesk(classifier)
 
     if on_zero:
+        from spaces.zero.errors import ZeroGPUTaskException
+
         cpu_draft = desk.draft
 
         @spaces.GPU(duration=30)
@@ -26,7 +28,16 @@ def build_demo(classifier="auto"):
                 desk.device = "cpu"
 
         # Only an admitted question with retrieved evidence reaches this callback.
-        desk.draft = gpu_draft
+        def draft_with_fallback(question, hits):
+            try:
+                return gpu_draft(question, hits)
+            except ZeroGPUTaskException as exc:
+                if "No CUDA GPUs are available" not in str(exc.exception):
+                    raise
+                # The worker is a separate process. The original CPU model is still available.
+                return cpu_draft(question, hits)
+
+        desk.draft = draft_with_fallback
 
     return desk.interface()
 

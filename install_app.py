@@ -1,5 +1,5 @@
 """Install CampusDesk locally or in Colab using the SDK version declared for Spaces."""
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 import re
 import subprocess
@@ -20,8 +20,16 @@ if __name__ == "__main__":
     if sys.version_info < (3, 11):
         sys.exit("CampusDesk requires Python 3.11 or newer. The Space uses Python 3.12.")
     expected = sdk_version()
+    colab_packages = []
+    try:
+        version("google-colab")
+    except PackageNotFoundError:
+        pass
+    else:
+        # Resolve Colab's cloud filesystem alongside Datasets, and supply IPython's Jedi dependency.
+        colab_packages = ["gcsfs", "jedi>=0.16"]
     subprocess.run([sys.executable, "-m", "pip", "install", "-r", str(ROOT / "requirements.txt"),
-                    f"gradio=={expected}"], check=True)
+                    f"gradio=={expected}", *colab_packages], check=True)
     installed = version("gradio")
     if installed != expected:
         sys.exit(f"Expected Gradio {expected}, found {installed}")

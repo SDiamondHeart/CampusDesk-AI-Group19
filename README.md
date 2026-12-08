@@ -33,7 +33,7 @@ python app.py
 
 The Colab link above opens the notebook on GitHub’s main branch. Changes to the app, notebook or dependencies trigger the Space publishing workflow. Automatic publication uses the repository’s `HF_TOKEN` or `HFToken` Actions secret with write access to the Space. Section 9 of the notebook can publish the same release from Colab.
 
-Open the local address printed by Gradio. First launch needs internet access to download the pinned public model bases. In Colab the temporary Gradio URL is shareable while the runtime is active. The permanent public demo is the Space linked above. To use speech, record or upload up to 30 seconds, press **Transcribe**, correct the text, choose the reply language, and press **Ask CampusDesk**. Typing directly uses the same answer path.
+Open the local address printed by Gradio. First launch needs internet access to download the pinned public model bases. In Colab the temporary Gradio URL is shareable while the runtime is active. The permanent public demo is the Space linked above. To use speech, record or upload up to 30 seconds, press **Transcribe**, correct the text, choose the reply language, and press **Ask CampusDesk**. Typing directly uses the same answer path. If a ZeroGPU worker cannot initialise CUDA, the Space completes the answer with the same model on CPU.
 
 ## How the answer is built
 
